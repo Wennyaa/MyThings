@@ -1,0 +1,218 @@
+.side-browser {
+  min-height: 110px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e3e8f1 transparent;
+  margin: 10px 0;
+  border-block: 1px solid var(--line);
+}
+.side-browser .topics-head {
+  margin: 6px 11px 4px 13px;
+  border: 0;
+  padding: 0;
+}
+.side-browser .topic-nav {
+  overflow: visible;
+  margin-bottom: 6px;
+}
+.space-nav {
+  margin-bottom: 10px;
+}
+.space-nav .topics-head {
+  min-height: 28px;
+}
+.space-nav .first-space {
+  border: 1px dashed #ced9ea;
+  color: #576e92;
+  background: #f8faff;
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 12px;
+  margin: 0 6px;
+  height: 36px;
+  width: calc(100% - 12px);
+  font-size: 13px;
+  gap: 11px;
+}
+.space-nav .first-space:hover {
+  border-color: #9ab4f7;
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+.space-row {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  margin: 2px 0;
+  color: #46526a;
+}
+.space-link {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  height: 40px;
+  padding-left: 10px;
+  gap: 10px;
+  font-weight: 500;
+}
+.space-link > span:last-child,
+.space-tag span,
+.space-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.space-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  width: 25px;
+  height: 25px;
+  color: var(--soft);
+  background: var(--canvas);
+}
+.space-row .tiny {
+  margin-right: 5px;
+}
+.side-browser .side-topic > button:first-child {
+  height: 36px;
+}
+.side-browser .topic-nav > .add-item {
+  margin-left: 10px;
+  justify-content: flex-start;
+}
+@media (max-height: 840px) and (pointer: fine) {
+  .side-browser .side-topic > button:first-child {
+    height: 33px;
+  }
+  .side-browser .space-link {
+    height: 35px;
+  }
+  aside .brand {
+    height: 69px;
+  }
+  aside .account {
+    margin-top: 8px;
+    padding-block: 12px;
+  }
+}
+.space-row .nav-number {
+  margin: 0;
+}
+.space-row .tiny svg,
+.space-row:is(:hover, :focus-within) .nav-number {
+  display: none;
+}
+.space-row:is(:hover, :focus-within) .tiny svg {
+  display: block;
+}
+.space-row:hover {
+  background: #f5f7fb;
+}
+.space-row.active,
+.space-row.active .nav-number {
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+.space-row.active .space-icon {
+  background: white !important;
+}
+.space-row.active .space-link {
+  font-weight: 600;
+}
+.space-row[data-drop='into'] .space-link {
+  color: var(--blue);
+}
+.space-row[data-drop='into'] .tiny {
+  visibility: hidden;
+}
+.space-heading {
+  min-width: 0;
+  max-width: 100%;
+  gap: 9px;
+}
+.space-heading .space-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.space-heading .tiny {
+  margin-left: -4px;
+}
+.space-heading .space-name {
+  min-width: 0;
+}
+.space-heading small {
+  flex: none;
+}
+.space-tag {
+  color: #7887a1;
+  min-width: 0;
+  max-width: 42%;
+  font-size: 12px;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 7px;
+}
+.space-tag:hover {
+  background: #f0f4fc;
+  color: var(--blue);
+}
+.card-foot .quick-editor ~ .space-tag,
+.card-foot:has(.restore-order) .space-tag {
+  display: none;
+}
+.space-choices {
+  margin: 14px 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  max-height: 44dvh;
+  overflow-y: auto;
+}
+.space-choices button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 10px;
+  margin-bottom: 2px;
+  text-align: left;
+}
+.space-choices button > span:nth-child(2) {
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.space-choices button:hover {
+  background: var(--canvas);
+}
+.space-choices button[aria-pressed='true'] {
+  background: var(--blue-bg);
+  color: var(--blue);
+  font-weight: 550;
+}
+.assign-space p {
+  overflow-wrap: anywhere;
+}
+.assign-space .add-item {
+  color: var(--blue);
+  padding-inline: 10px;
+  margin-left: 0;
+}
+@media (pointer: coarse) {
+  .space-row .tiny svg {
+    display: block;
+  }
+  .space-row .nav-number {
+    display: none;
+  }
+}
+@media (max-width: 645px) {
+  .space-heading {
+    width: 100%;
+  }
+  .space-heading + .actions {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,107 @@
+.space-editor .name-row,
+.space-editor .appearance,
+.space-editor .picks,
+.space-editor .roots-heading,
+.space-editor .roots label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.space-editor .name-row span,
+.space-editor .swatch {
+  display: grid;
+  place-items: center;
+}
+.space-editor .name-row span {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.space-editor [role='alert'] {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.space-editor .appearance {
+  margin-top: 13px;
+  font-size: 13px;
+  color: #6d7991;
+}
+.space-editor .appearance > span {
+  flex: 0 0 52px;
+}
+.space-editor .picks {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.space-editor .picks button {
+  width: 34px;
+  height: 34px;
+}
+.space-editor .picks button:hover {
+  background: var(--canvas);
+}
+.space-editor .swatch {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  color: white;
+}
+.space-editor .roots-heading {
+  justify-content: space-between;
+  margin: 20px 0 4px;
+}
+.space-editor small {
+  color: #707c93;
+  font-size: 12px;
+}
+.space-editor .roots {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  max-height: min(264px, 36dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.space-editor .roots label {
+  min-height: 43px;
+  padding: 8px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.space-editor .roots label + label {
+  border-top: 1px solid var(--line);
+}
+.space-editor .roots label:hover {
+  background: var(--canvas);
+}
+.space-editor .roots input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex: none;
+}
+.space-editor .roots small {
+  max-width: 43%;
+  margin-left: auto;
+  text-align: right;
+}
+.space-editor .roots .moving {
+  color: var(--blue);
+}
+@media (max-width: 480px) {
+  .space-editor .appearance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .space-editor .appearance > span {
+    flex-basis: auto;
+  }
+  .space-editor .roots label {
+    padding: 9px;
+    gap: 7px;
+  }
+}

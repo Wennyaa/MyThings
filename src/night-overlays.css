@@ -1,0 +1,66 @@
+:root[data-appearance='dream-whale'] {
+  & :is(dialog, .popup, .toast) {
+    color-scheme: dark;
+    color: var(--text);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 56px #03082080;
+  }
+  & dialog::backdrop,
+  & .shade {
+    background: #05092199;
+  }
+  & :is(.field, .backup-history, .opt-check[data-checked='false']) {
+    background: var(--night-field);
+    border-color: var(--line);
+  }
+  & .field:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #98adff29;
+  }
+  & .switch[aria-checked='false'] {
+    background: var(--line);
+  }
+  & .dialog-body p,
+  & .edit-line label,
+  & .shelf-detail dt,
+  & .space-editor .appearance,
+  & .backup-clean,
+  & dialog small:not(.moving) {
+    color: var(--muted);
+  }
+  & :is(.red, .delete, .backup-error, .backup-clean:hover) {
+    color: #ff9aa8;
+  }
+  & .backup {
+    color: inherit;
+  }
+  & .backup-version + .backup-version {
+    border-color: var(--line);
+  }
+  & .backup-version button {
+    color: var(--blue);
+  }
+  & .backup-version button:hover {
+    color: var(--text);
+  }
+  & .theme-picker {
+    background: var(--night-field);
+  }
+  & .picker-heading span {
+    color: var(--muted);
+    background: var(--paper);
+  }
+  & .style-list {
+    scrollbar-color: var(--line) transparent;
+  }
+  & .style-option {
+    background: color-mix(in srgb, var(--theme) 22%, var(--paper));
+  }
+  & .style-option > .lucide {
+    color: color-mix(in srgb, var(--theme), white);
+  }
+  & .theme-colors button:hover {
+    box-shadow: 0 0 0 4px var(--line);
+  }
+}

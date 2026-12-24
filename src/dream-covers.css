@@ -1,0 +1,119 @@
+/* 插画与图案共用 SVG 画布，卡头和样式选择器缩放时仍保持同一构图。 */
+:root[data-appearance^='dream-'] {
+  & .card-head [data-dream-icon] {
+    width: min(52%, 200px);
+  }
+  & .shelf-card [data-dream-icon] {
+    max-width: 166px;
+  }
+  & .cover[data-dream-icon] {
+    aspect-ratio: 200 / 95;
+    mask-image: linear-gradient(90deg, transparent, black 26%), linear-gradient(transparent, black 20%);
+    mask-composite: intersect;
+  }
+  & [data-dream-icon] .cover-ink {
+    transform-origin: 80px 50px;
+    transform: translate(16px, 3px) scale(0.9);
+    filter: drop-shadow(0 2px 2px #43307455);
+  }
+  & .letter-folder {
+    display: inline;
+  }
+  & [data-dream-icon='folder'] .cover-glyph {
+    display: none;
+  }
+  & [data-dream-icon] .cover-glyph {
+    transform-origin: 84px 54px;
+    transform: rotate(-10deg) scale(1.25);
+    fill-opacity: 0.65;
+  }
+  & [data-dream-icon='code'] .cover-glyph {
+    fill-opacity: 0;
+  }
+  & [data-dream-icon='workflow'] .cover-ink {
+    transform: translate(9px, 4px) scale(0.77);
+  }
+  @media (max-width: 460px) {
+    & .style-option [data-dream-icon] {
+      mask-image: radial-gradient(ellipse 55% 59% at 55% 52%, black 60%, transparent);
+    }
+  }
+}
+
+:root[data-appearance='dream-whale'] [data-dream-icon] {
+  --x: 937;
+  --y: 79;
+  --w: 228;
+  --h: 102;
+  &:is(
+    [data-dream-icon='client'],
+    [data-dream-icon='sync'],
+    [data-dream-icon='work'],
+    [data-dream-icon='coffee']
+  ) {
+    --x: 251;
+    --y: 53;
+    --w: 255;
+    --h: 71;
+  }
+  &:is(
+    [data-dream-icon='chip'],
+    [data-dream-icon='code'],
+    [data-dream-icon='leaf'],
+    [data-dream-icon='heart']
+  ) {
+    --x: 6;
+    --y: 712;
+    --w: 224;
+    --h: 116;
+  }
+  & .cover-ink {
+    color: color-mix(in srgb, var(--theme) 70%, white);
+    filter: drop-shadow(0 3px 2px #101441aa) drop-shadow(0 0 6px #ffdbab99);
+  }
+}
+
+:root[data-appearance='dream-cloud'] [data-dream-icon] {
+  --x: 430;
+  --y: 898;
+  --w: 255;
+  --h: 124;
+  &:is(
+    [data-dream-icon='client'],
+    [data-dream-icon='work'],
+    [data-dream-icon='coffee'],
+    [data-dream-icon='sync']
+  ) {
+    --x: 1203;
+  }
+  &:is(
+    [data-dream-icon='chat'],
+    [data-dream-icon='leaf'],
+    [data-dream-icon='workflow'],
+    [data-dream-icon='ai']
+  ) {
+    --x: 896;
+  }
+  background-color: color-mix(in srgb, var(--theme) 22%, transparent);
+  background-blend-mode: soft-light;
+}
+
+/* 原画里的邮票边、枝叶和邮戳保持不动，只把齿孔内的画面换成卡片图案。 */
+:root[data-appearance='dream-rose'] .cover[data-dream-icon] {
+  --x: 470;
+  --y: 186;
+  --w: 200;
+  --h: 95;
+  color: color-mix(in srgb, var(--theme) 70%, #773c21);
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(90deg, transparent, black 13%),
+    radial-gradient(ellipse 22% 40% at right top, transparent 98%, black 115%);
+  & .stamp-print {
+    display: inline;
+  }
+  & .cover-ink {
+    transform: translate(9px, 1px) rotate(-9deg) scale(0.69);
+    filter: none;
+  }
+}

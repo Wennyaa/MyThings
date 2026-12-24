@@ -1,0 +1,93 @@
+.backup {
+  color: #202a3d;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.backup p {
+  margin: 0;
+  line-height: 1.7;
+  color: #667288;
+}
+.backup strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.backup-actions,
+.backup-confirm {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.backup-actions .btn {
+  flex: 1;
+  white-space: nowrap;
+}
+.backup-error {
+  color: #c44050;
+  margin-top: 12px;
+}
+.backup-title,
+.backup-version,
+.backup-version button,
+.backup-clean {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.backup-title {
+  margin: 22px 0 10px;
+  font-weight: 600;
+}
+.backup small {
+  font-size: 12px;
+  color: #7e889c;
+  font-weight: 400;
+}
+.backup-history {
+  max-height: min(190px, 33vh);
+  overflow: auto;
+  background: #f6f8fc;
+  border-radius: 8px;
+  padding: 0 12px;
+  overscroll-behavior: contain;
+}
+.backup-history p {
+  padding: 16px 0;
+  text-align: center;
+  font-size: 13px;
+}
+.backup-version {
+  font-size: 13px;
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+.backup-version + .backup-version {
+  border-top: 1px solid #e7eaf0;
+}
+.backup-version button,
+.backup-clean {
+  font-size: 13px;
+  padding: 9px 0;
+}
+.backup-version button {
+  margin-left: auto;
+  color: #416cf6;
+  gap: 4px;
+}
+.backup-version button:hover {
+  color: #274dd7;
+}
+.backup-clean {
+  color: #7e889c;
+  margin: 14px 0 -6px;
+}
+.backup-clean:hover {
+  color: #c44050;
+}
+.backup button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

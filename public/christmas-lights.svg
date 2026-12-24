@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 24">
+  <defs>
+    <g id="light">
+      <path d="M0 0v4" stroke="#132f32" stroke-width="2.5"/>
+      <g fill="currentColor">
+        <circle r="7" cy="6" opacity=".1"/>
+        <circle r="4" cy="6" opacity=".23"/>
+        <ellipse rx="2.2" ry="3.2" cy="6"/>
+      </g>
+      <circle r=".85" cy="5" fill="white" opacity=".77"/>
+    </g>
+  </defs>
+  <path d="M0 0q65 19 134-2 75 26 146-1" stroke="#09252a" stroke-width="1.4" fill="none"/>
+  <g color="#ffdc86">
+    <use xlink:href="#light" transform="translate(13 3) rotate(15)"/>
+    <use xlink:href="#light" transform="translate(35 7) rotate(9)" color="#ff7263"/>
+    <use xlink:href="#light" transform="translate(59 9)"/>
+    <use xlink:href="#light" transform="translate(83 8) rotate(-5)" color="#96efc9"/>
+    <use xlink:href="#light" transform="translate(106 5) rotate(-12)"/>
+    <use xlink:href="#light" transform="translate(125 1) rotate(-16)" color="#ff7263"/>
+    <use xlink:href="#light" transform="translate(149 3) rotate(13)"/>
+    <use xlink:href="#light" transform="translate(172 8) rotate(7)" color="#96efc9"/>
+    <use xlink:href="#light" transform="translate(196 11) rotate(4)"/>
+    <use xlink:href="#light" transform="translate(220 11) rotate(-4)" color="#ff7263"/>
+    <use xlink:href="#light" transform="translate(244 8) rotate(-10)"/>
+    <use xlink:href="#light" transform="translate(267 2) rotate(-18)" color="#96efc9"/>
+  </g>
+</svg>

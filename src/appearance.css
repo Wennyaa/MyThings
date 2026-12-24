@@ -1,0 +1,548 @@
+.appearance-button {
+  height: 32px;
+  padding: 0 9px;
+  flex: none;
+  font-size: 13px;
+  gap: 6px;
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+.appearance-button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.season-scene {
+  display: none;
+}
+@media (max-width: 680px), (min-width: 861px) and (max-width: 930px) {
+  .appearance-button span {
+    display: none;
+  }
+  .appearance-button {
+    width: 32px;
+    padding: 0;
+  }
+  header {
+    gap: 8px;
+  }
+  .find {
+    min-width: 0;
+  }
+  .find span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+/* 缩略图复用实际场景。切换之前也能比较整个看板的配色和装饰。 */
+dialog:has(.appearance-library) {
+  width: min(954px, 94vw);
+}
+.appearance-library {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+.appearance-option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  text-align: left;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.appearance-option:hover {
+  border-color: var(--blue);
+}
+.appearance-option[aria-pressed='true'] {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.appearance-label {
+  padding: 12px 14px 14px;
+  font-weight: 600;
+}
+.appearance-check.lucide {
+  margin-right: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  stroke-width: 3;
+  color: white;
+  padding: 4px;
+  background: var(--blue);
+}
+.appearance-swatches {
+  display: flex;
+  margin-top: 7px;
+  gap: 5px;
+}
+.appearance-swatches i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.appearance-sample {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 5%;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  background: #f1f5fc;
+}
+.sample-banner {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  color: #416cf6;
+}
+.sample-banner::before,
+.sample-banner::after {
+  content: '';
+  width: 15%;
+  height: 15%;
+  border-radius: 3px;
+  background-color: currentColor;
+}
+.sample-banner::before {
+  width: 10%;
+  height: 9%;
+  background: #293c5f;
+}
+.sample-board {
+  flex: 1;
+  display: flex;
+  gap: 5%;
+  margin: 0 6%;
+}
+.sample-board i {
+  flex: 1;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--sample-color, #c7ddfb) 33%, transparent 33%),
+    linear-gradient(#dde3ec 0 0) 30% 49% / 66% 6%,
+    linear-gradient(#dde3ec 0 0) 20% 67% / 45% 6%,
+    linear-gradient(#dde3ec 0 0) 24% 85% / 56% 6% white;
+  background-repeat: no-repeat;
+  box-shadow: 0 1px 3px #16233812;
+}
+.sample-board i:nth-child(2) {
+  --sample-color: #e1d4fb;
+}
+.sample-board i:nth-child(3) {
+  --sample-color: #fce1c5;
+}
+[data-preview='christmas'] .appearance-sample {
+  background: #edf6f6;
+}
+[data-preview='christmas'] .sample-banner {
+  background:
+    url('/winter-village.svg') center bottom / auto 96% no-repeat,
+    url('/winter-hills.svg') center bottom / 100% 100% no-repeat,
+    linear-gradient(#103344, #347770);
+}
+:is([data-preview='christmas'], [data-preview='spongebob']) .sample-banner::before,
+:is([data-preview='christmas'], [data-preview='spongebob']) .sample-banner::after {
+  content: none;
+}
+[data-preview='apricot'] .appearance-sample {
+  background: #fcf2e2;
+}
+[data-preview='apricot'] .sample-banner {
+  background: url('/apricot-desk.svg') center / 53% auto no-repeat;
+  color: #ac5436;
+}
+[data-preview='spongebob'] {
+  & .appearance-sample {
+    background:
+      url('/lagoon.svg') center / 140% auto,
+      linear-gradient(#20c5f3, #7bf3df);
+  }
+  & .sample-banner {
+    background: url('/spongebob.svg') center / auto 92% no-repeat;
+  }
+  & .sample-board i {
+    border: 1px solid #102e48;
+    box-shadow: 1px 2px #102e48;
+  }
+}
+@media (max-width: 880px) {
+  dialog:has(.appearance-library) {
+    width: min(526px, 94vw);
+  }
+  .appearance-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .appearance-library {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .appearance-option {
+    grid-template-columns: 43% 1fr auto;
+  }
+  .appearance-sample {
+    grid-column: auto;
+  }
+  .appearance-label {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .appearance-check.lucide {
+    margin-right: 8px;
+  }
+}
+@media (max-width: 368px) {
+  .appearance-option {
+    grid-template-columns: 38% 1fr auto;
+  }
+  .appearance-label {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+
+/* 卡片自选色、空间色和任务优先级继续由各组件管理。 */
+:root[data-appearance='christmas'] {
+  --blue: #116959;
+  --blue-bg: #e0f2eb;
+  --text: #172f36;
+  --body: #30474c;
+  --line: #dbe9e7;
+  --canvas: #edf6f6;
+  --paper: #fbfefd;
+  --muted: #627d7d;
+  --action: #bf3542;
+  --action-hover: #a82736;
+}
+:root[data-appearance='apricot'] {
+  --blue: #a14f2a;
+  --blue-bg: #f9e7d3;
+  --text: #473127;
+  --body: #5c4940;
+  --line: #ecddcc;
+  --canvas: #fcf5e9;
+  --paper: #fffdf8;
+  --muted: #856e5d;
+  --action: #a75030;
+  --action-hover: #8a3f24;
+  background-image: radial-gradient(#c4a88540 0.8px, transparent 0.9px);
+  background-size: 16px 16px;
+}
+:root:is([data-appearance='christmas'], [data-appearance='apricot'], [data-appearance^='dream-']) {
+  --soft: var(--muted);
+  --tint-line: color-mix(in srgb, var(--blue) 37%, white);
+  --hover: color-mix(in srgb, var(--blue) 6%, white);
+  & ::selection {
+    background: var(--blue-bg);
+  }
+  & :is(aside, header) {
+    background: var(--paper);
+  }
+  &
+    :is(
+      .brand button:first-child,
+      .task:not([data-highlight], .checked) .task-title:not(:hover),
+      .side-topic:not(.active) > button:first-child,
+      .capture:not(:hover),
+      .space-row:not(.active),
+      nav > button:not(.active),
+      .btn:not(.primary, .danger, .selected)
+    ) {
+    color: var(--body);
+  }
+  &
+    :is(
+      .find:not(:hover),
+      .save-state:not(:hover),
+      .tools > button,
+      .topics-head,
+      .toggle-side,
+      .nav-number,
+      .progress-line:not(:hover),
+      .add-item:not(:hover)
+    ) {
+    color: var(--muted);
+  }
+  &
+    :is(
+      .tools > button:hover,
+      .side-topic:not(.active):hover,
+      .space-row:not(.active):hover,
+      nav > button:not(.active):hover,
+      .task:not([data-highlight]):is(:hover, :focus-within),
+      .btn:not(.primary, .danger):hover,
+      .tiny:not(:disabled):hover,
+      .add-item:hover,
+      .restore-order:hover
+    ) {
+    background: var(--hover);
+  }
+  & :is(.space-nav .first-space, .grid-space:hover, .avatar) {
+    background: var(--blue-bg);
+    color: var(--blue);
+    border-color: var(--tint-line);
+  }
+  & nav > button.active {
+    box-shadow: inset 0 0 0 1px var(--tint-line);
+  }
+  &
+    :is(
+      .btn.selected,
+      .field:focus,
+      .quick-editor:focus-within input,
+      .priority-set button[aria-pressed='true']
+    ) {
+    border-color: var(--tint-line);
+    box-shadow: 0 0 0 3px var(--hover);
+  }
+  & .btn.primary:not(.danger) {
+    color: white;
+    background: var(--action);
+    border-color: var(--action);
+    box-shadow: 0 2px 5px #44272d1a;
+  }
+  & .btn.primary:not(.danger, :disabled):hover {
+    background: var(--action-hover);
+    border-color: var(--action-hover);
+  }
+  & :is(.topic-card, .collection) {
+    border-color: var(--card-edge, var(--line));
+  }
+  & :is(.card-foot, .btn:not(.primary, .danger, .selected)) {
+    border-color: var(--line);
+  }
+  & :is(.checked .box, .opt-check[data-checked='true']) {
+    background: var(--muted);
+  }
+  & .checked .box {
+    opacity: 0.7;
+  }
+}
+
+/* 插画占用标题与操作之间的剩余空间，和任务卡片的封面选择互相独立。 */
+:root:is([data-appearance='christmas'], [data-appearance='apricot'], [data-appearance='spongebob']) {
+  & .season-scene {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    order: 1;
+    pointer-events: none;
+  }
+  & .toolbar .actions {
+    order: 2;
+    flex: none;
+  }
+  & .space-heading {
+    max-width: 36%;
+  }
+}
+
+:root[data-appearance='christmas'] {
+  & :is(.brand, .loading) img {
+    content: url('/christmas-logo.svg');
+    width: 44px;
+    height: 44px;
+    margin: -10px -5px 0;
+  }
+  & :is(.brand button:first-child, .tools > button svg) {
+    color: var(--blue);
+  }
+  & .content:has(> .toolbar) {
+    padding-top: 0;
+  }
+  & .toolbar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * var(--pad)) 6px;
+    padding-inline: var(--pad);
+    color: #fff;
+    background:
+      url('/winter-hills.svg') bottom / 100% 100% no-repeat,
+      radial-gradient(ellipse at 45% 96%, #77b3ad 0%, transparent 65%),
+      linear-gradient(135deg, #103943, #153a49 45%, #10534e);
+  }
+  & .toolbar :is(h1, .actions) {
+    margin-bottom: 21px;
+  }
+  & .toolbar h1 {
+    text-shadow: 0 1px 5px #163f49;
+  }
+  & .toolbar h1 small,
+  & .toolbar .space-heading .tiny {
+    color: #fff;
+    background: #ffffff30;
+  }
+  & .toolbar .shelf-heading svg {
+    color: #ffdc97;
+  }
+  & .toolbar .shelf-heading small {
+    background: none;
+    color: #def0ee;
+  }
+  & .season-scene {
+    height: clamp(100px, 12vh, 144px);
+    /* 标题很长时裁掉两侧松林，保持圣诞树的高度。 */
+    background: url('/winter-village.svg') 53% bottom / auto 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  & .toolbar::after {
+    content: '';
+    position: absolute;
+    inset: -105px 0 0 -23px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 18px 8px, #fff 1.2px, transparent 1.7px),
+      radial-gradient(circle at 42px 69px, #fffb 1px, transparent 1.5px),
+      radial-gradient(circle at 94px 31px, #fffe 0.85px, transparent 1.4px),
+      radial-gradient(circle at 133px 83px, #fffc 1.4px, transparent 2px),
+      radial-gradient(circle at 177px 48px, #fffb 0.9px, transparent 1.5px);
+    background-size: 207px 105px;
+    opacity: 0.78;
+  }
+  & .topic-card .card-head::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 15px;
+    background: url('/snowcap.svg') top / 100% 100%;
+    pointer-events: none;
+  }
+  & .slot:nth-child(even) .card-head::after {
+    transform: scaleX(-1);
+  }
+  & .topic-card {
+    box-shadow:
+      0 2px 6px #1d544905,
+      0 6px 16px #1d544908;
+  }
+}
+@media (min-width: 1091px) {
+  :root[data-appearance='christmas'] .toolbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      url('/christmas-lights.svg') left top / min(24%, 260px) auto no-repeat,
+      url('/christmas-lights.svg') right top / min(24%, 260px) auto no-repeat;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-appearance='christmas'] .toolbar::after {
+    animation: winter-snow 10s linear infinite;
+  }
+}
+@keyframes winter-snow {
+  to {
+    transform: translateY(105px);
+  }
+}
+
+:root[data-appearance='apricot'] {
+  & .brand img,
+  & .loading img {
+    filter: hue-rotate(165deg) saturate(0.65) brightness(0.9);
+  }
+  & .season-scene {
+    height: clamp(72px, 6.5vw, 98px);
+    background: url('/apricot-desk.svg') center / contain no-repeat;
+  }
+  & .content:has(> .toolbar) {
+    padding-top: 8px;
+  }
+  & .toolbar {
+    flex-wrap: nowrap;
+    margin-bottom: 10px;
+  }
+  & h1:not(.shelf-heading) small {
+    color: var(--blue);
+    background: var(--blue-bg);
+  }
+  & .topic-card {
+    border-radius: 11px;
+    background: var(--paper);
+    box-shadow:
+      0 3px 0 #efdcc7,
+      0 6px 13px #8255320a;
+  }
+  & .card-foot {
+    border-top: 1px dashed #e4c7a6;
+  }
+}
+@media (max-width: 1090px) {
+  :root:is([data-appearance='christmas'], [data-appearance='apricot'], [data-appearance='spongebob']) {
+    & .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+    }
+    & .toolbar :is(h1, .actions) {
+      grid-column: 1;
+      margin-bottom: 0;
+      max-width: 100%;
+    }
+    & .season-scene {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      width: min(45vw, 280px);
+    }
+    & .shelf-heading {
+      flex-wrap: wrap;
+      gap: 4px 7px;
+    }
+  }
+  :root[data-appearance='christmas'] {
+    & .toolbar {
+      padding-block: 10px 5px;
+    }
+    & .toolbar .actions {
+      padding-bottom: 21px;
+    }
+    & .season-scene {
+      height: 100px;
+    }
+  }
+  :root[data-appearance='apricot'] .toolbar {
+    margin-block: 6px 14px;
+  }
+}
+@media (max-width: 645px) {
+  /* 窄屏筛选只显示图标，启用标记不能挤动右侧的操作和插画。 */
+  :root:is([data-appearance='christmas'], [data-appearance='apricot'], [data-appearance='spongebob'])
+    .actions
+    .btn.selected {
+    position: relative;
+    & i {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+    }
+  }
+}
+@media (max-width: 480px) {
+  :root:is([data-appearance='christmas'], [data-appearance='apricot'], [data-appearance='spongebob'])
+    .season-scene {
+    width: clamp(92px, 100vw - 215px, 220px);
+  }
+  :root[data-appearance='christmas'] .season-scene {
+    background-position: 49% bottom;
+    background-size: auto clamp(73px, 22vw, 100px);
+  }
+}
+@media (max-width: 355px) {
+  :root[data-appearance='christmas'] .season-scene {
+    background-position: 61% bottom;
+    background-size: auto 100%;
+  }
+}

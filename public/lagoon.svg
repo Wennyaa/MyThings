@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 472" fill="none">
+  <defs>
+    <g id="flower" stroke="currentColor" stroke-width="3.7">
+      <path d="M-11-12C-52-72 27-96 9-16 62-65 88 2 17-1 80 25 26 75 5 12-1 77-79 64-13 6-80 35-80-37-11-12Z"/>
+      <circle r="6"/>
+    </g>
+    <g id="bubble" stroke="#f4ffff">
+      <circle r="11.5" stroke-width="1.6" fill="#eeffff" fill-opacity=".1"/>
+      <path d="M-8 0q0-7 7-8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M4 8q4-2 4-5" stroke="#fcbbff" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g opacity=".48">
+    <use xlink:href="#flower" color="#1479cb" transform="translate(148 55) rotate(-18) scale(.93 .77)"/>
+    <use xlink:href="#flower" color="#aaec56" transform="translate(713 125) rotate(24) scale(1.32)"/>
+    <use xlink:href="#flower" color="#3579ca" transform="translate(425 247) rotate(45) scale(.8)"/>
+    <use xlink:href="#flower" color="#29b1b3" transform="translate(89 334) rotate(7) scale(1.42)"/>
+    <use xlink:href="#flower" color="#f3a0e4" transform="translate(620 395) rotate(-29) scale(.68)"/>
+    <use xlink:href="#flower" color="#b6eefb" transform="translate(377 75) rotate(35) scale(.41)"/>
+  </g>
+  <g opacity=".8">
+    <use xlink:href="#bubble" transform="translate(259 92) scale(1.1)"/>
+    <use xlink:href="#bubble" transform="translate(281 66) scale(.55)"/>
+    <use xlink:href="#bubble" transform="translate(246 58) scale(.35)"/>
+    <use xlink:href="#bubble" transform="translate(526 36) scale(.68)"/>
+    <use xlink:href="#bubble" transform="translate(560 134) scale(1.6)"/>
+    <use xlink:href="#bubble" transform="translate(60 165) scale(.9)"/>
+    <use xlink:href="#bubble" transform="translate(82 133) scale(.48)"/>
+    <use xlink:href="#bubble" transform="translate(745 276) scale(1.2)"/>
+    <use xlink:href="#bubble" transform="translate(756 239) scale(.42)"/>
+    <use xlink:href="#bubble" transform="translate(784 253) scale(.6)"/>
+    <use xlink:href="#bubble" transform="translate(217 391) scale(1.65)"/>
+    <use xlink:href="#bubble" transform="translate(260 420) scale(.9)"/>
+    <use xlink:href="#bubble" transform="translate(462 367) scale(.64)"/>
+    <use xlink:href="#bubble" transform="translate(815 43) scale(.93)"/>
+    <use xlink:href="#bubble" transform="translate(794 21) scale(.4)"/>
+  </g>
+</svg>

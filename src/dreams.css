@@ -1,0 +1,908 @@
+/* 三张本地原画均为 1536 × 1024。坐标以原图像素表示，只在装饰层展示插画区域。 */
+:is([data-appearance='dream-whale'], [data-preview='dream-whale']) {
+  --art: url('/whale.png');
+  --sky: #131c40;
+  --sky-height: 182;
+  --side-top: 587;
+}
+:is([data-appearance='dream-rose'], [data-preview='dream-rose']) {
+  --art: url('/rose.png');
+  --sky: #fff3e8;
+  --sky-height: 183;
+  --side-top: 578;
+}
+:is([data-appearance='dream-cloud'], [data-preview='dream-cloud']) {
+  --art: url('/cloud.png');
+  --sky: #d9c5f8;
+  --sky-height: 206;
+  --side-top: 599;
+}
+:root[data-appearance^='dream-'] .season-scene,
+:root[data-appearance^='dream-'] [data-dream-cover],
+:root[data-appearance^='dream-'] [data-dream-icon],
+:root[data-appearance^='dream-'] aside::before,
+:root[data-appearance^='dream-'] main::after,
+:root[data-appearance='dream-cloud'] main::before,
+[data-preview^='dream-'] .sample-banner {
+  background-image: var(--art);
+  background-repeat: no-repeat;
+  background-size: calc(153600% / var(--w)) calc(102400% / var(--h));
+  background-position: calc(100% * var(--x) / (1536 - var(--w))) calc(100% * var(--y) / (1024 - var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+  pointer-events: none;
+}
+[data-preview^='dream-'] .sample-banner {
+  --x: 382;
+  --y: 0;
+  --w: 785;
+  --h: var(--sky-height);
+  mask-image:
+    radial-gradient(ellipse 25% 43% at left top, transparent 100%, black 120%),
+    linear-gradient(90deg, transparent, black 15% 93%, transparent),
+    linear-gradient(transparent, black 8% 82%, transparent);
+  mask-composite: intersect;
+}
+
+[data-preview^='dream-'] {
+  & .appearance-sample {
+    background: var(--sky);
+  }
+  & .sample-banner {
+    width: 100%;
+    height: auto;
+    margin: 2% auto 4%;
+    aspect-ratio: 3.55;
+  }
+  & .sample-banner::before,
+  & .sample-banner::after {
+    content: none;
+  }
+}
+[data-preview='dream-whale'] .sample-board i {
+  background:
+    linear-gradient(#435388 32%, transparent 32%),
+    linear-gradient(#9caad4 0 0) 30% 49% / 66% 6% no-repeat,
+    linear-gradient(#9caad4 0 0) 20% 67% / 45% 6% no-repeat,
+    linear-gradient(#9caad4 0 0) 24% 85% / 56% 6% no-repeat #252f55;
+}
+[data-preview='dream-rose'] .sample-board i {
+  --sample-color: #f6d1bc;
+  box-shadow: 0 0 0 1px #edcaae;
+}
+
+:root[data-appearance='dream-whale'] {
+  --bar: 50px;
+  --horizon: 28%;
+  --fade: 67%;
+  --sky-base: #101838;
+  --rail-base: #131c3e;
+  color-scheme: dark;
+  --night-field: #171e40;
+  --text: #f3f4ff;
+  --body: #e0e6ff;
+  --muted: #b0bce0;
+  --line: #46557d;
+  --canvas: #111938;
+  --paper: #20294d;
+  --blue: #adbcff;
+  --blue-bg: #334377;
+  --tint-line: #7387c5;
+  --hover: #354372;
+  --action: #485fc9;
+  --action-hover: #354bad;
+  --card-edge: #6170a8;
+  --card: linear-gradient(147deg, #2b3565, #1d2346 65%, #252b51);
+  --rail: linear-gradient(155deg, #0c1230, #152048);
+  --nav: #202a4e;
+  --mist: #151d40d9;
+  --glow: #04072470;
+}
+:root[data-appearance='dream-rose'] {
+  --bar: 65px;
+  --horizon: 36%;
+  --fade: 56%;
+  --rail-base: #fff0e7;
+  --paper-fibres: url('/paper-fibres.svg');
+  --text: #481f19;
+  --body: #573529;
+  --muted: #885949;
+  --line: #ebcbb5;
+  --paper: #fffaf3;
+  --canvas: #fff3e9;
+  --blue: #a02d40;
+  --blue-bg: #fbe0d7;
+  --action: #a12a41;
+  --action-hover: #851b32;
+  --card-edge: #e5b887;
+  --card: var(--paper-fibres), #fff9f2;
+  --rail: var(--paper-fibres), linear-gradient(130deg, #fff6ee, #ffefe7);
+  --nav: #fae5d8;
+  --mist: #fff9f0e6;
+  --glow: #a3613526;
+}
+:root[data-appearance='dream-cloud'] {
+  --bar: 64px;
+  --horizon: 25%;
+  --fade: 70%;
+  --sky-base: #cbbcf7;
+  --rail-base: #f2e4ff;
+  --text: #241d52;
+  --body: #322858;
+  --muted: #625a8f;
+  --line: #d6cdef;
+  --paper: #faf6ff;
+  --canvas: #e4d5fa;
+  --blue: #6040c5;
+  --blue-bg: #e3dcff;
+  --action: #7450dd;
+  --action-hover: #5e3cc6;
+  --card-edge: #ffffffed;
+  --card: linear-gradient(120deg, #ffffffc9, #fff8ffe0);
+  --rail: linear-gradient(155deg, #cfc6ff, #ebe5ff 41%, #ffdff0 72%, #edd8ff);
+  --nav: #ffffff52;
+  --mist: #fcf4ffc9;
+  --glow: #7653a72e;
+}
+
+:root[data-appearance^='dream-'] {
+  --side: clamp(208px, 15.625vw, 248px);
+  --pad: clamp(22px, 2.35vw, 42px);
+  --reading: clamp(14px, 1.045vw, 16px);
+  --label: clamp(13px, 0.98vw, 15px);
+  --button-height: 38px;
+  --gap-below: 20px;
+  & main {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+  }
+  & header {
+    height: var(--bar);
+    background: transparent;
+    border: 0;
+    gap: 18px;
+  }
+  & header :is(.find, .capture, .appearance-button) {
+    font-size: var(--label);
+    font-weight: 500;
+  }
+  & header :is(.save-state, kbd) {
+    font-size: clamp(12px, 0.88vw, 13.5px);
+  }
+  & header kbd {
+    height: 23px;
+  }
+  & .toggle-side .desktop {
+    width: 21px;
+    height: 21px;
+  }
+  & :is(.find, .save-state):not(:hover),
+  & :is(kbd, .tools > button svg) {
+    color: var(--body);
+  }
+  & .content:has(.toolbar) {
+    padding-top: 0;
+  }
+  /* 取景相对主区定位，横跨顶栏和标题。三个遮罩分别保留中间主景、横向远景和标题间的前景。 */
+  & .toolbar {
+    --panorama: clamp(153px, 100cqw * var(--sky-height) / 1294, 224px);
+    padding-top: max(8px, var(--panorama) - var(--bar) - var(--button-height) - var(--gap-below));
+    margin-bottom: var(--gap-below);
+  }
+  & .season-scene {
+    --x: 242;
+    --y: 0;
+    --w: 1294;
+    --h: var(--sky-height);
+    position: absolute;
+    display: block;
+    z-index: -1;
+    inset: 0 0 auto;
+    margin-inline: auto;
+    width: min(100%, 1640px);
+    height: var(--panorama);
+    mask-image:
+      linear-gradient(90deg, transparent 22%, black 27% 66%, transparent 71.5%),
+      linear-gradient(
+        transparent var(--horizon),
+        black calc(var(--horizon) + 2%) calc(var(--fade) - 10%),
+        transparent var(--fade)
+      ),
+      linear-gradient(90deg, transparent 10.5%, black 15% 66%, transparent 71.5%),
+      linear-gradient(transparent var(--horizon), black calc(var(--horizon) + 2%) 92%, transparent);
+    mask-composite: add, add, intersect;
+    mask-repeat: no-repeat;
+  }
+  & .toolbar h1 {
+    text-shadow: 0 1px 8px var(--paper);
+    font-size: clamp(23px, 1.8vw, 28px);
+    font-weight: 700;
+  }
+  & h1 small {
+    color: var(--body);
+    background: var(--nav);
+    font-size: var(--label);
+    height: 25px;
+    min-width: 28px;
+    text-shadow: none;
+  }
+  & .space-heading {
+    max-width: min(46%, 480px);
+  }
+  & .toolbar :is(.space-heading, .shelf-heading) {
+    background: var(--mist);
+    border-radius: 9px;
+    box-shadow: 0 0 0 4px var(--mist);
+  }
+  & .shelf-heading small {
+    background: none;
+    padding-right: 6px;
+  }
+  & .actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+  & .actions .btn {
+    font-size: var(--label);
+    height: var(--button-height);
+    border-radius: 10px;
+    box-shadow: 0 3px 7px var(--glow);
+  }
+  & .btn:not(.danger, .primary) {
+    background: var(--paper);
+  }
+  & aside {
+    background: var(--rail);
+  }
+  & .brand button:first-child {
+    font-size: clamp(22px, 1.58vw, 25px);
+  }
+  & .brand img {
+    width: 39px;
+    height: 39px;
+  }
+  & nav > button {
+    height: 37px;
+    font-size: clamp(13px, 0.94vw, 14.5px);
+    border-radius: 9px;
+  }
+  & :is(.nav-number, .topics-head, .account small) {
+    font-size: clamp(12px, 0.89vw, 14px);
+  }
+  & :is(.side-topic > button:first-child, .account, .space-link) {
+    font-size: var(--reading);
+  }
+  & :is(.side-topic, .tools) button:first-child > svg {
+    width: 19px;
+    height: 19px;
+  }
+  & :is(.tools button, .space-nav .first-space) {
+    font-size: var(--label);
+  }
+  & .avatar {
+    width: 39px;
+    height: 39px;
+  }
+  & .account {
+    padding-bottom: clamp(18px, 4.5vh, 46px);
+  }
+  & nav > button:not(:hover, .active) {
+    background: var(--nav);
+  }
+  /* 即使空间列表占满侧栏，装饰也保留在文字背后。 */
+  & aside::before {
+    content: '';
+    --x: 1;
+    --y: var(--side-top);
+    --w: 234;
+    --h: calc(831 - var(--side-top));
+    position: absolute;
+    z-index: -1;
+    bottom: clamp(90px, 30vh - 120px, 190px);
+    left: 0;
+    width: 100%;
+    mask-image: linear-gradient(transparent, black 19% 88%, transparent);
+  }
+  & :is(.side-browser, .tools) button {
+    text-shadow:
+      0 0 3px var(--rail-base),
+      0 0 6px var(--rail-base),
+      0 0 9px var(--rail-base);
+  }
+  & aside:has(.side-topic:nth-child(8))::before {
+    opacity: 0.32;
+  }
+  & :is(.topic-card, .collection) {
+    background: var(--card);
+    box-shadow: 0 4px 12px var(--glow);
+  }
+  & .topic-card:hover {
+    box-shadow: 0 6px 21px var(--glow);
+    border-color: var(--tint-line);
+  }
+  & .card-head {
+    border-bottom: 1px solid var(--line);
+  }
+  & .card-title {
+    font-size: clamp(17px, 1.31vw, 20px);
+    font-weight: 660;
+    gap: 10px;
+  }
+  & .card-title svg {
+    width: 1.12em;
+    height: 1.12em;
+  }
+  & .card-meta {
+    gap: 10px;
+  }
+  & .card-more {
+    width: 32px;
+    height: 26px;
+  }
+  & .card-more svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.3;
+  }
+  & .progress-line {
+    font-size: var(--label);
+    font-weight: 550;
+  }
+  & .progress {
+    height: 7px;
+  }
+  & .task-title {
+    font-size: var(--reading);
+    font-weight: 450;
+    padding-block: 3px;
+  }
+  & .task .box {
+    width: 18px;
+    height: 18px;
+    margin-right: 9px;
+  }
+  & .task :is(.flag, .today-btn, .note) svg {
+    width: 16px;
+    height: 16px;
+  }
+  & .task .subcount {
+    font-size: 12px;
+    height: 22px;
+  }
+  & .task.checked .flag {
+    opacity: 0.75;
+  }
+  & .card-foot .add-item {
+    font-size: var(--label);
+  }
+  & .card-foot .add-item svg {
+    width: 18px;
+    height: 18px;
+  }
+  & .topic-card:not(.shelf-card) {
+    --inset: 22px;
+  }
+  & .topic-card:not(.shelf-card, .focused) .card-head {
+    min-height: 96px;
+    padding-block: 14px;
+  }
+  & .topic-card .task-list {
+    padding-block: 7px;
+  }
+  & .topic-card .card-foot {
+    min-height: 49px;
+  }
+  & .grid .task {
+    min-height: 38.5px;
+  }
+  & .task .flag svg {
+    stroke-width: 2;
+  }
+  & .checked .task-title > span {
+    text-decoration: none;
+  }
+  & :is(.collection .task, .detail .task) {
+    border-color: var(--line);
+  }
+  & .quick-editor input {
+    background: transparent;
+    color: var(--body);
+  }
+  & .focused .card-title {
+    text-align: left;
+  }
+  & .toast {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & .toast button {
+    flex: none;
+  }
+  & :is(.empty, .grid-space) {
+    color: var(--muted);
+    border-color: var(--tint-line);
+    background: var(--mist);
+  }
+  & :is(.empty strong, .card-foot .tiny, .progress-line:not(:hover)) {
+    color: var(--body);
+  }
+  & .checked .task-title > span {
+    color: var(--muted);
+    text-decoration-color: currentColor;
+  }
+  & .task[data-highlight] .task-title {
+    color: var(--priority-ink);
+  }
+}
+
+/* 鲸落星河 */
+:root[data-appearance='dream-whale'] {
+  & main {
+    background:
+      radial-gradient(ellipse at 103% 112%, #314580, transparent 27%),
+      radial-gradient(ellipse at 44% 51%, #202c59, transparent 78%), linear-gradient(var(--sky-base), #141e42);
+  }
+  & .brand {
+    height: 74px;
+  }
+  & .appearance-button {
+    color: #d3dfff;
+    box-shadow: inset 0 0 0 1px #bcd2ff36;
+    background: #657abe40;
+  }
+  & .actions .btn.primary {
+    background: linear-gradient(135deg, #7c90f1, #4363de);
+    border-color: #889afa;
+    font-weight: 600;
+  }
+  & .first-space:not(:hover) {
+    background: #ffffff0d;
+    color: var(--body);
+  }
+  & nav > button.active {
+    background: linear-gradient(135deg, #3954ad, #32417f);
+  }
+  & nav > button.active,
+  & nav > button.active :is(svg, .nav-number) {
+    color: white;
+  }
+  & :is(.side-topic, nav > button:not(.active)) svg,
+  & .task .flag svg {
+    filter: brightness(1.3) saturate(0.85);
+  }
+  & :is(.card-head, .topic-card) {
+    --glint: color-mix(in srgb, var(--theme) 58%, white);
+  }
+  & .card-head {
+    background:
+      radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--theme) 16%, transparent), transparent 65%),
+      linear-gradient(165deg, #303564, #212951 55%, #363873);
+    border-color: #556392;
+  }
+  & .card-head .cover {
+    color: var(--glint);
+  }
+  & :is(.card-title svg, .card-title:hover, .progress-line:hover, .card-note .complete-topic) {
+    color: var(--glint);
+  }
+  & .progress {
+    background: #acb9fa55;
+  }
+  & .progress i {
+    background: var(--glint);
+  }
+  & .card-more {
+    background: transparent;
+    color: white;
+  }
+  & .card-more:hover {
+    background: var(--hover) !important;
+  }
+  & .task .box:not(:hover) {
+    background: transparent;
+    border-color: #bac9ed;
+  }
+  & .checked .box:not(:hover) {
+    background: #b8c4e8;
+    color: var(--night-field);
+    opacity: 0.92;
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #e553644d;
+    --priority-ink: #fff2f6;
+    --priority-border: #ffb3bf;
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #e9993c47;
+    --priority-ink: #fff1dc;
+    --priority-border: #ffce95;
+  }
+  & .task[data-highlight] .box {
+    border-color: var(--priority-border);
+  }
+  & .task[data-highlight]::before {
+    box-shadow: inset 0 0 0 1px #f4bc8e27;
+  }
+  & .task:not(.checked, [data-highlight]) .task-title {
+    color: var(--text);
+  }
+  & :is(.card-foot .add-item, .tools > button) {
+    color: var(--body);
+  }
+  & .task .subcount {
+    background: #ffffff21;
+    color: var(--body);
+  }
+  & .task .tiny:not(.lit, .flag),
+  & :is(.card-note button:not(.complete-topic), .no-tasks, .space-tag, .card-title.done),
+  & :is(.crumbs, .crumbs span, .shelf-card .card-meta small, .completed-row .done),
+  & :is(.shelf-task, .shelf-child) small {
+    color: var(--muted);
+  }
+  & .shelf-task .scheduled {
+    color: #ffc985;
+  }
+  & .appearance-option {
+    background: var(--night-field);
+  }
+  & .appearance-check {
+    background: var(--action);
+  }
+  & .drag-ghost {
+    background: var(--paper);
+  }
+  & :is([data-drop='grid'], [data-drop='into']) {
+    background: var(--blue-bg) !important;
+  }
+}
+
+:root:is([data-appearance='dream-cloud'], [data-appearance='dream-rose']) main::after {
+  content: '';
+  --x: 244;
+  --y: 891;
+  --w: 1292;
+  --h: 133;
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 220px;
+  mask-image: linear-gradient(transparent, black 47%);
+}
+:root[data-appearance='dream-rose'] {
+  --gap-below: 42px;
+  & main {
+    background:
+      var(--paper-fibres), radial-gradient(ellipse at 70% 42%, #fffbf6, transparent 77%),
+      linear-gradient(152deg, #ffede4, #fff6ef 55%, #fff3e7);
+  }
+  & .actions .btn.primary {
+    background: linear-gradient(145deg, #b54252, #901b30);
+  }
+  & .actions .btn:not(.primary) {
+    border-color: #d59f78;
+  }
+  & .brand img {
+    filter: hue-rotate(135deg) saturate(0.8) brightness(0.8);
+  }
+  & .card-head {
+    background: var(--paper-fibres), linear-gradient(120deg, #fff8f2, #fffaf4);
+  }
+  & .card-title svg {
+    color: color-mix(in srgb, var(--theme) 30%, #9c1a10);
+  }
+  & .progress {
+    background: color-mix(in srgb, var(--theme) 13%, #faebdd);
+  }
+  & .progress i {
+    background: color-mix(in srgb, var(--theme) 30%, #9c1a10);
+  }
+  & .task:not(.checked, [data-highlight]) .task-title,
+  & .card-foot .add-item {
+    color: var(--text);
+  }
+  & :is(.card-more, .task .note) {
+    color: var(--muted);
+  }
+  & .task:not(.checked, [data-highlight]) .box {
+    border-color: #bfaa9b;
+  }
+  & [data-dream-cover] {
+    mix-blend-mode: multiply;
+  }
+  & .task:not([data-highlight], [data-drop]) + .task:not([data-highlight], [data-drop])::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: var(--inset);
+    height: 1px;
+    background: #ba8e6a38;
+    pointer-events: none;
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #ffdfd8da;
+    --priority-ink: #a41b13;
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #ffe6c8e8;
+    --priority-ink: #823707;
+  }
+}
+
+:root[data-appearance='dream-cloud'] {
+  --button-height: 40px;
+  & main {
+    background:
+      radial-gradient(ellipse at 79% 32%, #ffc5e4a8, transparent 60%),
+      linear-gradient(165deg, var(--sky-base), #ffe2ec 39%, #c4b2f7 72%, #ffe0ed);
+  }
+  & main::before {
+    --x: 250;
+    --y: 892;
+    --w: 543;
+    --h: 132;
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 9% 0 auto;
+    width: 100%;
+    height: 82%;
+    opacity: 0.44;
+    mask-image: linear-gradient(transparent, black 31% 72%, transparent);
+  }
+  & .actions .btn.primary {
+    background: linear-gradient(145deg, #8761ff, #7451f0);
+    border-color: #8055fa;
+    box-shadow: 0 4px 10px #6647e540;
+  }
+  & .grid {
+    gap: 16px;
+  }
+  & header button,
+  & nav > button {
+    border: 1px solid #ffffffdb;
+    border-radius: 10px;
+  }
+  & header button {
+    background: #ffffff64;
+    padding: 0 8px;
+    height: 35px;
+  }
+  & .toggle-side {
+    width: 39px;
+  }
+  & aside {
+    border-color: #ffffffed;
+  }
+  & .avatar {
+    box-shadow: 0 0 0 5px #ffffffb3;
+  }
+  & :is(.topic-card, .collection) {
+    border-width: 3px;
+    border-radius: 24px;
+    box-shadow: 0 6px 14px #654b9e3b;
+  }
+  & .card-head,
+  & .grid .topic-card:not(.shelf-card, .collapsed) {
+    background: linear-gradient(
+      132deg,
+      var(--pale),
+      color-mix(in srgb, var(--theme) 32%, #f6eaff) 58%,
+      var(--pale)
+    );
+  }
+  & .topic-card:not(.shelf-card, .focused) .card-head {
+    min-height: 102px;
+  }
+  & .grid .topic-card:not(.shelf-card, .collapsed) {
+    position: relative;
+    isolation: isolate;
+  }
+  & .grid .topic-card:not(.shelf-card, .collapsed) .card-head {
+    border: 0;
+    background: none;
+  }
+  & .grid .topic-card:not(.shelf-card, .collapsed)::before {
+    content: '';
+    position: absolute;
+    inset: 100px 2px 2px;
+    border: 2px solid #ffffffb8;
+    border-radius: 19px;
+    background: linear-gradient(110deg, #fffcfffa, #faf6ffdb);
+    pointer-events: none;
+    z-index: -1;
+  }
+  & .grid .task {
+    min-height: 35px;
+  }
+  & .task[data-highlight]::before {
+    inset-block: 1px;
+  }
+  & .card-title svg,
+  & .progress i {
+    filter: saturate(1.55) brightness(0.91);
+  }
+  & .progress {
+    background: color-mix(in srgb, var(--theme) 27%, transparent);
+  }
+  & .card-more {
+    color: var(--text);
+    background: #ffffffc9;
+  }
+  & .task .note {
+    color: #70689e;
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #ffdbe7;
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #ffe9d8;
+  }
+}
+
+/* 六幅原画按图标匹配，与卡片位置和内容无关。 */
+:root[data-appearance^='dream-'] {
+  --first-row: 188;
+  --second-row: 562;
+  & :is([data-dream-cover='ship'], [data-dream-cover='book']) {
+    --x: 468;
+  }
+  & :is([data-dream-cover='rocket'], [data-dream-cover='mountain']) {
+    --x: 883;
+  }
+  & :is([data-dream-cover='plane'], [data-dream-cover='bulb']) {
+    --x: 1298;
+  }
+  & :is([data-dream-cover='ship'], [data-dream-cover='rocket'], [data-dream-cover='plane']) {
+    --y: var(--first-row);
+  }
+  & :is([data-dream-cover='book'], [data-dream-cover='mountain'], [data-dream-cover='bulb']) {
+    --y: var(--second-row);
+  }
+  & .card-head [data-dream-cover] {
+    width: min(53%, 200px);
+  }
+  & [data-dream-cover] {
+    --h: 92;
+    --w: 200;
+    max-height: 100%;
+    mask-image:
+      linear-gradient(90deg, transparent, black 25% 97%, transparent),
+      radial-gradient(ellipse 22% 42% at right top, transparent 95%, black 117%),
+      linear-gradient(transparent, black 8%);
+    mask-composite: intersect;
+    & > * {
+      display: none;
+    }
+  }
+}
+:root[data-appearance='dream-cloud'] {
+  --first-row: 212;
+  --second-row: 575;
+  & [data-dream-cover] {
+    --h: 98;
+  }
+}
+@container (max-width: 345px) {
+  :root[data-appearance^='dream-'] {
+    & .task .box {
+      margin-right: 5px;
+      width: 16px;
+      height: 16px;
+    }
+    & .task .subcount {
+      font-size: 11px;
+    }
+    & .task-title,
+    & .progress-line {
+      font-size: 14px;
+    }
+    & .card-title {
+      font-size: 17px;
+      gap: 6px;
+    }
+    & .card-meta {
+      width: 61%;
+    }
+    & .card-more {
+      top: 3px;
+      right: 4px;
+    }
+  }
+}
+@media (max-height: 885px) {
+  :root[data-appearance^='dream-'] {
+    & .account {
+      padding-block: 12px;
+    }
+    & aside::before {
+      mask-image: linear-gradient(transparent, #0003 28%, #0005 50%, #000c 69%, transparent);
+    }
+  }
+}
+@media (max-width: 1250px) {
+  :root[data-appearance^='dream-'] {
+    --gap-below: 16px;
+    & header {
+      gap: 11px;
+    }
+  }
+}
+/* 主区放不下全景和两组按钮时，单独显示中央原画，留出操作行。 */
+@media (min-width: 1160px) and (max-width: 1400px) {
+  :root[data-appearance^='dream-'] {
+    & header {
+      gap: 10px;
+    }
+    & header :is(.save-state, .tiny:not(.toggle-side)) {
+      background: var(--mist);
+      box-shadow: 0 0 0 4px var(--mist);
+    }
+  }
+}
+@media (max-width: 1159px) {
+  :root[data-appearance^='dream-'] {
+    --bar: 52px;
+    --pad: 18px;
+    & header {
+      gap: 8px;
+      background: var(--mist);
+    }
+    & .toolbar {
+      --panorama: min(22cqw, 129px);
+      padding-top: var(--panorama);
+      margin-bottom: 14px;
+    }
+    & .season-scene {
+      --x: 382;
+      --w: 785;
+      top: var(--bar);
+      width: min(100%, 596px);
+      height: auto;
+      mask-image:
+        radial-gradient(ellipse 25% 43% at left top, transparent 100%, black 120%),
+        linear-gradient(90deg, transparent, black 15% 93%, transparent),
+        linear-gradient(transparent, black 8% 82%, transparent);
+      mask-size: auto;
+      mask-composite: intersect;
+    }
+    & .space-heading {
+      max-width: 100%;
+    }
+  }
+}
+@media (max-width: 645px) {
+  :root[data-appearance^='dream-'] {
+    --pad: 14px;
+    --button-height: 34px;
+    & .toolbar {
+      gap: 8px;
+    }
+    & .actions {
+      gap: 6px;
+    }
+    & .toolbar h1 {
+      font-size: 20px;
+    }
+    & .shelf-heading {
+      flex-wrap: wrap;
+    }
+    & .grid .task {
+      min-height: 41px;
+    }
+    & .actions .btn.selected {
+      position: relative;
+      & i {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+      }
+    }
+  }
+  :root[data-appearance='dream-cloud'] header :is(.find, .capture) {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}

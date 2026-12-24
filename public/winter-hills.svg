@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" preserveAspectRatio="none">
+  <defs>
+    <pattern id="pinewood" width="158" height="70" patternUnits="userSpaceOnUse" y="48">
+      <path fill="#144449" d="M0 70V50l6-8H2l9-17 8 17h-4l8 10 5-8h-5l8-12h-4l9-18 8 18h-3l8 12h-5l6 9 10-16 8 14 8-10h-4l9-17 11 18h-5l6 8 9-17h-4l7-14h-2l8-15 8 15h-3l9 15h-4l9 13 6-12h-3l7-14 8 14h-3l10 17 2-2v20Z"/>
+    </pattern>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#d9ebef"/>
+      <stop offset="1" stop-color="#edf6f6"/>
+    </linearGradient>
+  </defs>
+  <path fill="#a4ced4" opacity=".24" d="M0 69q48 6 98 20c94 28 168-39 272 2s177-27 266-4 133-21 215-7 104 37 189 5q95-37 160-8v67H0"/>
+  <path fill="url(#pinewood)" opacity=".6" d="M0 48h1200v70H0z"/>
+  <path fill="url(#snow)" d="M0 92c127-16 192 30 346 15s240 13 341-3 146 16 306 1 155-18 207-9v48H0z"/>
+  <path fill="#edf6f6" d="M0 117q47 2 126-7c142-19 179 32 338 7s206 15 367 4 228-20 369-9v32H0z"/>
+  <path fill="#fff" opacity=".86" d="M0 114q52 3 126-7t155 2q-83-8-155 2T0 117m862 3q122-20 231-16t107 1v7q-130-15-338 8"/>
+</svg>

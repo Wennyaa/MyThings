@@ -1,0 +1,172 @@
+.grid.shelf-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+}
+.shelf-grid .topic-card.shelf-card {
+  height: auto;
+  --inset: 16px;
+}
+/* 分组视图的卡头不参与普通看板的拖动。 */
+.shelf-grid .shelf-card .card-head {
+  cursor: auto;
+  touch-action: auto;
+  user-select: text;
+  min-height: 80px;
+  padding-block: 14px;
+}
+.shelf-card .cover {
+  width: min(44%, 126px);
+}
+.shelf-card .card-meta {
+  gap: 7px;
+}
+.shelf-card h3.card-title {
+  font-size: 16px;
+  color: var(--text);
+}
+.shelf-card .card-meta small {
+  display: flex;
+  max-width: 100%;
+  white-space: nowrap;
+  gap: 5px;
+  font-size: 12px;
+  color: #68768e;
+}
+.shelf-card .card-meta small span,
+.shelf-path {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.shelf-list {
+  padding: 3px 8px;
+}
+.shelf-entry + .shelf-entry {
+  border-top: 1px solid var(--line);
+}
+.shelf-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 61px;
+}
+.completed-row {
+  min-height: 48px;
+  gap: 0;
+}
+.completed-row .box {
+  flex: none;
+  width: 30px;
+  height: 34px;
+}
+.completed-row .box svg {
+  width: 17px;
+  height: 17px;
+  padding: 2px;
+  color: white;
+  background: #17a584;
+  border-radius: 5px;
+}
+.completed-row .box:hover svg {
+  background: #12886d;
+}
+.completed-row .shelf-task {
+  padding-left: 3px;
+}
+.completed-row .done {
+  color: #65738b;
+  text-decoration-color: #9caac0;
+}
+.completed-row .shelf-task:hover .done {
+  color: var(--blue);
+}
+.shelf-task {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 7px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.shelf-task,
+.shelf-child {
+  color: var(--body);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.shelf-task small,
+.shelf-child small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #68768e;
+}
+.shelf-task .shelf-path {
+  max-width: 100%;
+}
+.shelf-task small:not(.shelf-path) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.shelf-task .scheduled {
+  color: #a95c11;
+}
+.shelf-task:hover,
+.shelf-child:hover,
+.shelf-restore {
+  color: var(--blue);
+}
+.shelf-restore {
+  flex: none;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 7px;
+}
+.shelf-restore:hover {
+  background: var(--blue-bg);
+}
+.shelf-child {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 13px;
+  padding: 5px 7px 6px;
+  min-height: 34px;
+}
+.shelf-child:last-child {
+  margin-bottom: 5px;
+}
+.shelf-child svg {
+  color: var(--soft);
+}
+.shelf-child small {
+  margin-left: auto;
+  flex: none;
+}
+.shelf-detail {
+  overflow-wrap: anywhere;
+}
+.shelf-detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 20px;
+}
+.shelf-detail dt {
+  color: #68768e;
+}
+.shelf-detail dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.shelf-detail dd svg {
+  margin-right: 5px;
+  vertical-align: middle;
+}
+@media (pointer: coarse) {
+  .shelf-row button,
+  .shelf-child {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
