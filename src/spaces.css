@@ -1,8 +1,6 @@
 .side-browser {
   min-height: 110px;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #e3e8f1 transparent;
   margin: 10px 0;
   border-block: 1px solid var(--line);
 }

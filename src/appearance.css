@@ -1,3 +1,52 @@
+/* 所有滚动区继承外观色，触屏保留系统尺寸，强制配色交给系统。 */
+@media (forced-colors: none) {
+  :root[data-appearance] {
+    --scroll-accent: var(--blue);
+    --scroll-thumb: color-mix(in srgb, var(--scroll-accent) 84%, var(--canvas));
+    --scroll-track: color-mix(in srgb, var(--scroll-accent) 10%, transparent);
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}
+
+@media (pointer: fine) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    :root[data-appearance] {
+      /* 非 auto 的标准属性会让浏览器忽略下面的滑块和轨道样式。 */
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-track {
+      background-color: var(--scroll-track);
+    }
+    dialog::-webkit-scrollbar-track,
+    .popup::-webkit-scrollbar-track {
+      margin: 10px 0;
+    }
+    ::-webkit-scrollbar-thumb {
+      min-height: 28px;
+      background-color: var(--scroll-thumb);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scroll-accent);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background-color: color-mix(in srgb, var(--scroll-accent) 60%, var(--text));
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
 .appearance-button {
   height: 32px;
   padding: 0 9px;

@@ -39,8 +39,6 @@
   margin-bottom: 9px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #cdd6e6 transparent;
   scroll-padding: 5px;
   scroll-snap-type: y proximity;
 }

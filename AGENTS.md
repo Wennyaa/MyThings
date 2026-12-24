@@ -8,6 +8,7 @@ MyThings 是本机使用的个人待办看板，使用 React、TypeScript 和 Vi
 - `public/` 存放本地静态资源。图标、插图和字体不依赖外部网络。
 - `server/` 负责本机版本存储。验证使用独立的 `MYTHINGS_DIR`，避免操作个人看板。
 - `tests/` 存放模型测试和浏览器交互测试。临时验证数据和截图放在 `.tmp/<task-slug>/`，不进入版本库，清理前需确认。
+- `workflows/` 存放项目专属工作流程。新增、还原或调整外观前，先读 [外观设计与验收](workflows/appearance.md)，按改动范围核对相关场景。
 
 ## 约定与验证
 

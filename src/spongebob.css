@@ -4,6 +4,7 @@
   --yellow: #ffe444;
   --coral: #ff8ba0;
   --blue: #03669c;
+  --scroll-accent: color-mix(in srgb, var(--blue) 50%, var(--ink));
   --blue-bg: #dcf7ff;
   --text: var(--ink);
   --body: #223f53;

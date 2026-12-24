@@ -51,9 +51,6 @@
     color: var(--muted);
     background: var(--paper);
   }
-  & .style-list {
-    scrollbar-color: var(--line) transparent;
-  }
   & .style-option {
     background: color-mix(in srgb, var(--theme) 22%, var(--paper));
   }
