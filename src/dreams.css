@@ -71,7 +71,7 @@
 }
 
 :root[data-appearance='dream-whale'] {
-  --bar: 50px;
+  --scene-overlap: 50px;
   --horizon: 28%;
   --fade: 67%;
   --sky-base: #101838;
@@ -98,7 +98,7 @@
   --glow: #04072470;
 }
 :root[data-appearance='dream-rose'] {
-  --bar: 65px;
+  --scene-overlap: 65px;
   --horizon: 36%;
   --fade: 56%;
   --rail-base: #fff0e7;
@@ -121,7 +121,7 @@
   --glow: #a3613526;
 }
 :root[data-appearance='dream-cloud'] {
-  --bar: 64px;
+  --scene-overlap: 64px;
   --horizon: 25%;
   --fade: 70%;
   --sky-base: #cbbcf7;
@@ -157,7 +157,6 @@
     isolation: isolate;
   }
   & header {
-    height: var(--bar);
     background: transparent;
     border: 0;
     gap: 18px;
@@ -183,10 +182,10 @@
   & .content:has(.toolbar) {
     padding-top: 0;
   }
-  /* 取景相对主区定位，横跨顶栏和标题。三个遮罩分别保留中间主景、横向远景和标题间的前景。 */
+  /* 主景和标题一起跟随顶栏下沿移动，各套插画保持原有取景高度。 */
   & .toolbar {
     --panorama: clamp(153px, 100cqw * var(--sky-height) / 1294, 224px);
-    padding-top: max(8px, var(--panorama) - var(--bar) - var(--button-height) - var(--gap-below));
+    padding-top: max(8px, var(--panorama) - var(--scene-overlap) - var(--button-height) - var(--gap-below));
     margin-bottom: var(--gap-below);
   }
   & .season-scene {
@@ -197,7 +196,7 @@
     position: absolute;
     display: block;
     z-index: -1;
-    inset: 0 0 auto;
+    inset: calc(var(--header-height) - var(--scene-overlap)) 0 auto;
     margin-inline: auto;
     width: min(100%, 1640px);
     height: var(--panorama);
@@ -844,7 +843,7 @@
 }
 @media (max-width: 1159px) {
   :root[data-appearance^='dream-'] {
-    --bar: 52px;
+    --scene-overlap: 0px;
     --pad: 18px;
     & header {
       gap: 8px;
@@ -858,7 +857,6 @@
     & .season-scene {
       --x: 382;
       --w: 785;
-      top: var(--bar);
       width: min(100%, 596px);
       height: auto;
       mask-image:

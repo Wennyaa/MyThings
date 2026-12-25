@@ -2,7 +2,17 @@ import { Archive, CheckCircle2, Clock3, CornerDownRight, Inbox } from 'lucide-re
 import { inGroup, pathName, useApp, type GroupedView } from './actions.ts'
 import { getIcon, priorities } from './catalog.ts'
 import { Cover, coverColors } from './Cover.tsx'
-import { localDay, shelfTargets, spaceOf, walk, type Data, type Item, type Shelf } from './model.ts'
+import {
+  boardSlots,
+  compareSpaces,
+  localDay,
+  shelfTargets,
+  spaceOf,
+  walk,
+  type Data,
+  type Item,
+  type Shelf,
+} from './model.ts'
 import { dateLabel, nextMonday } from './schedule.ts'
 import { PriorityButton, PriorityFlag, TaskCheckbox, TaskMenuButton } from './Tasks.tsx'
 import './shelf.css'
@@ -66,13 +76,14 @@ export function shelfGroups(data: Data, kind: GroupedView, filter: number[]): Sh
   }
   if (kind === 'done') {
     const ordered: ShelfGroup[] = []
-    for (const id of [...data.board, 'inbox']) {
+    for (const id of [...boardSlots(data), 'inbox']) {
       const group = id && groups.get(id)
       if (group) ordered.push(group)
     }
     return ordered
   }
-  return [...groups.values()]
+  const bySpace = compareSpaces(data)
+  return [...groups.values()].sort((a, b) => bySpace(a.topic?.id, b.topic?.id))
 }
 
 function schedule({ kind, at, date }: Shelf) {

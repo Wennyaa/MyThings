@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointer, type RefObject } from 'react'
+import type { DragKind } from './actions.ts'
 import {
   assignSpace,
   normalChildren,
@@ -6,11 +7,11 @@ import {
   descendants,
   moveCard,
   moveItem,
+  moveSpace,
   updateItem,
   type Data,
 } from './model.ts'
 
-type Kind = 'card' | 'task'
 type Target = {
   el: HTMLElement
   mode: string
@@ -22,13 +23,24 @@ type Target = {
 
 function targetAt(
   data: Data,
-  kind: Kind,
+  kind: DragKind,
   x: number,
   y: number,
   blocked: Set<string>,
   rootCard: boolean,
 ): Target | undefined {
   const hit = document.elementFromPoint(x, y)
+  if (kind === 'space') {
+    const row = hit?.closest<HTMLElement>('[data-space-target]')
+    if (!row || row.classList.contains('drag-source')) return
+    const rect = row.getBoundingClientRect()
+    const dy = y - (rect.top + rect.height / 2)
+    // 恰好落在行中心时按移动方向插入，拖向相邻行中心也能换序。
+    const after = Math.abs(dy) < 1 ? row.matches('.drag-source ~ .space-row') : dy > 0
+    const neighbor = after ? row.nextElementSibling : row.previousElementSibling
+    if (neighbor?.classList.contains('drag-source')) return
+    return { el: row, mode: after ? 'after' : 'before', spaceId: row.dataset.spaceTarget }
+  }
   if (rootCard) {
     const space = hit?.closest<HTMLElement>('[data-space-target]')
     if (space) return { el: space, mode: 'into', spaceId: space.dataset.spaceTarget }
@@ -62,17 +74,20 @@ export function useDrag(
   contentRef: RefObject<HTMLElement | null>,
   spaceId?: string,
 ) {
-  const [active, setActive] = useState<Kind | null>(null)
+  const [active, setActive] = useState<{ kind: DragKind; id: string } | null>(null)
   const cleanup = useRef<() => void>(() => {})
   useEffect(() => () => cleanup.current(), [data, spaceId])
-  function start(e: ReactPointer, kind: Kind, id: string) {
+  function start(e: ReactPointer, kind: DragKind, id: string) {
     if (e.button !== 0 || !e.isPrimary) return
     const interactive = (e.target as HTMLElement).closest('button, input, select, textarea, a')
     if (interactive && !interactive.hasAttribute('data-drag')) return
-    const origin = e.currentTarget.closest<HTMLElement>(kind === 'card' ? '.topic-card' : '[data-task]')
+    const selector = kind === 'space' ? '.space-row' : kind === 'card' ? '.topic-card' : '[data-task]'
+    const origin = e.currentTarget.closest<HTMLElement>(selector)
     if (!origin) return
     cleanup.current()
-    const blocked = new Set([id, ...descendants(data, id).map((x) => x.id)])
+    const sidebar = kind === 'space' ? origin.closest<HTMLElement>('.side-browser') : null
+    const lastSpace = sidebar?.querySelector<HTMLElement>('.space-row:last-child')
+    const blocked = new Set(kind === 'task' ? [id, ...descendants(data, id).map((x) => x.id)] : [])
     const rootCard = kind === 'card' && data.items.find((t) => t.id === id)?.parent === null
     const rect = origin.getBoundingClientRect()
     const startX = e.clientX,
@@ -85,8 +100,10 @@ export function useDrag(
     function locate() {
       if (!ghost) return
       const h = Math.min(rect.height, 190)
-      const tx = x - Math.min(startX - rect.left, rect.width - 12)
-      const ty = y - Math.min(startY - rect.top, h - 16)
+      const left = x - Math.min(startX - rect.left, rect.width - 12)
+      const tx = kind === 'task' ? left : Math.max(0, Math.min(left, window.innerWidth - rect.width))
+      // 空间行很窄，将副本放到指针上方，让插入线始终可见。
+      const ty = kind === 'space' ? y - rect.height - 24 : y - Math.min(startY - rect.top, h - 16)
       ghost.style.transform = 'translate(' + tx + 'px,' + ty + 'px) rotate(1deg)'
       const next = targetAt(data, kind, x, y, blocked, rootCard)
       if (target?.el !== next?.el || target?.mode !== next?.mode) {
@@ -95,13 +112,17 @@ export function useDrag(
       }
       target = next
     }
-    // 只在看板上下沿自动滚动，拖到顶栏或侧栏时保持看板位置。
+    // 拖动空间只滚动侧栏，不改变正在查看的看板位置。
     function scroll() {
-      const content = contentRef.current
+      const content = sidebar ?? contentRef.current
       if (!content) return
       const { top, bottom, left, right } = content.getBoundingClientRect()
-      const speed = y > bottom - 55 ? 12 : y < top + 55 ? -12 : 0
+      const edge = sidebar ? 24 : 55
+      let speed = y > bottom - edge ? 12 : y < top + edge ? -12 : 0
       if (speed && x >= left && x <= right && y >= top && y <= bottom) {
+        // 空间下方还有主题列表，到最后一个空间就停，避免滚过可放置区域。
+        if (lastSpace && speed > 0)
+          speed = Math.max(0, Math.min(speed, lastSpace.getBoundingClientRect().bottom - bottom + 3))
         content.scrollBy(0, speed)
         locate()
       }
@@ -119,7 +140,7 @@ export function useDrag(
         document.body.appendChild(ghost)
         origin!.classList.add('drag-source')
         document.body.classList.add('dragging')
-        setActive(kind)
+        setActive({ kind, id })
         frame = requestAnimationFrame(scroll)
       }
       ev.preventDefault()
@@ -156,6 +177,11 @@ export function useDrag(
       locate()
       stop()
       if (!target) return
+      if (kind === 'space') {
+        if (target.spaceId && (target.mode === 'before' || target.mode === 'after'))
+          change(moveSpace(data, id, target.spaceId, target.mode), '调整空间顺序')
+        return
+      }
       if (kind === 'card') {
         if (target.spaceId) {
           const destination = data.spaces?.find((s) => s.id === target?.spaceId)

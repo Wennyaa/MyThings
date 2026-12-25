@@ -20,7 +20,18 @@ import {
   X,
 } from 'lucide-react'
 import { useApp, pathName } from './actions.ts'
-import { addItem, normalChildren, type Item, ancestors, descendants, updateItem, spaceOf } from './model.ts'
+import {
+  addItem,
+  boardSlots,
+  cardDropRange,
+  normalChildren,
+  type Item,
+  ancestors,
+  descendants,
+  updateItem,
+  spaceOf,
+  compareSpaces,
+} from './model.ts'
 import { palette, makeItem, getIcon, priorities, priorityColors } from './catalog.ts'
 import { Cover, coverColors } from './Cover.tsx'
 
@@ -430,7 +441,7 @@ function Card({ item, focus = false }: { item: Item; focus?: boolean }) {
 }
 
 export function Board() {
-  const { data, activeDrag, create, modal, space, filter, hideDone, clearFilters } = useApp()
+  const { data, draggedCardId, create, modal, space, filter, hideDone, clearFilters } = useApp()
   const layout = space ?? data
   const [maxCols, setMax] = useState(3)
   const ref = useRef<HTMLDivElement>(null)
@@ -444,11 +455,12 @@ export function Board() {
   const cols = Math.min(layout.columns, maxCols)
   const byId = new Map(data.items.map((t) => [t.id, t]))
   const matches = matchingParents(byId, filter, hideDone)
-  // 只改变显示结果，拖动和新建主题仍使用原布局中的槽位编号。
-  const slots = [...layout.board]
-  const dragging = activeDrag === 'card'
+  // 筛选只隐藏卡片，不重排当前视图的槽位编号。
+  const slots = space ? [...space.board] : boardSlots(data)
+  const dragging = !!draggedCardId
+  const range = dragging && !space && data.spaces?.length ? cardDropRange(data, slots, draggedCardId) : null
   if (dragging) {
-    const size = (Math.ceil(slots.length / cols) + 1) * cols
+    const size = Math.min((Math.ceil(slots.length / cols) + 1) * cols, range?.end ?? Infinity)
     while (slots.length < size) slots.push(null)
   }
   return (
@@ -476,6 +488,7 @@ export function Board() {
       ) : (
         slots.map((id, i) => {
           const item = id && byId.get(id)
+          const locked = range && (i < range.start || i >= range.end)
           // 被移出日常看板的独立子卡仍占用原始槽位，拖动时也不能覆盖它。
           if (item && item.shelf) return null
           if (item && matches && !matches.has(item.id))
@@ -484,6 +497,7 @@ export function Board() {
                 已隐藏的卡片
               </div>
             ) : null
+          if (!item && locked) return <div key={'empty' + i} className="grid-space locked" />
           if (!item)
             return (
               <div key={'empty' + i} className="grid-space" data-slot={i}>
@@ -499,7 +513,7 @@ export function Board() {
               </div>
             )
           return (
-            <div key={item.id} className="slot" data-slot={i}>
+            <div key={item.id} className="slot" data-slot={locked ? undefined : i} data-card-id={item.id}>
               <Card item={item} />
             </div>
           )
@@ -554,7 +568,10 @@ export function Collection({ view }: { view: 'today' | 'inbox' }) {
   const flat = view !== 'inbox'
   const list =
     view === 'inbox' ? normalChildren(data, 'inbox') : data.items.filter((t) => !t.shelf && t.today)
-  if (view === 'today') list.sort((a, b) => Number(a.done) - Number(b.done) || a.priority - b.priority)
+  if (view === 'today') {
+    const bySpace = compareSpaces(data)
+    list.sort((a, b) => Number(a.done) - Number(b.done) || bySpace(a.id, b.id) || a.priority - b.priority)
+  }
   const visibleItems = list.filter(
     (x) =>
       visible(x, filter, hideDone) ||

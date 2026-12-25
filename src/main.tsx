@@ -54,6 +54,7 @@ import {
   descendants,
   toggleDone,
   spaceOf,
+  compareSpaces,
   setBoardFilters,
 } from './model.ts'
 import { SpaceIcon, SpaceNav } from './Spaces.tsx'
@@ -89,6 +90,10 @@ function Aside({ close }: { close: () => void }) {
     archive: data.items.filter((t) => inGroup(t, 'archive')).length,
   }
   const topics = normalChildren(data, null).filter((t) => !space || spaceOf(data, t.id) === space)
+  if (!space && data.spaces?.length) {
+    const bySpace = compareSpaces(data)
+    topics.sort((a, b) => bySpace(a.id, b.id))
+  }
   return (
     <aside>
       <div className="brand">
@@ -373,12 +378,12 @@ function App({ store, data }: { store: Store; data: Data }) {
     if (dialog?.kind === 'confirm') modal(null)
     // 首屏已满时，新建主题常常落在视口下方，创建后直接定位到那张卡。
     if (onBoard && label === '新建主题') {
-      const slots = next.spaces?.find((s) => s.id === spaceId)?.board ?? next.board
-      const id = slots.find((id) => id && !data.board.includes(id))
+      const previous = new Set(data.board)
+      const id = next.board.find((id) => id && !previous.has(id))
       if (id)
         requestAnimationFrame(() =>
           document
-            .querySelector('[data-slot="' + slots.indexOf(id) + '"]')
+            .querySelector('[data-card-id="' + CSS.escape(id) + '"]')
             ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }),
         )
     }
@@ -482,7 +487,7 @@ function App({ store, data }: { store: Store; data: Data }) {
     go,
     create,
     drag: start,
-    activeDrag: active,
+    draggedCardId: active?.kind === 'card' ? active.id : undefined,
     change,
     modal,
     toggle,
@@ -620,7 +625,13 @@ function App({ store, data }: { store: Store; data: Data }) {
           </div>
         </main>
         {menu && <Popover menu={menu} close={close} />}
-        {dialog && <Dialog config={dialog} key={dialog.kind === 'edit' ? dialog.item.id : dialog.kind} />}
+        {dialog && (
+          <Dialog
+            key={dialog.kind === 'edit' ? dialog.item.id : dialog.kind}
+            config={dialog}
+            contentRef={contentRef}
+          />
+        )}
         {toast && toast !== store.undoLabel && !dialog && !active && (
           <div className="toast" role="status">
             {toast}

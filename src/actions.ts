@@ -3,6 +3,7 @@ import { spaceOf, type Data, type Item, type Shelf, type Space } from './model.t
 
 export type ShelfView = Shelf['kind']
 export type GroupedView = 'done' | ShelfView
+export type DragKind = 'task' | 'card' | 'space'
 export type View = 'board' | 'inbox' | 'today' | GroupedView | { topic: string } | { space: string }
 export const titles = {
   board: '全部',
@@ -33,8 +34,8 @@ export type Actions = {
   change: (data: Data, label?: string) => void
   modal: (modal: Modal | null) => void
   popup: (event: MouseEvent, kind: MenuType, id?: string) => void
-  drag: (event: PointerEvent, kind: 'task' | 'card', id: string) => void
-  activeDrag: 'task' | 'card' | null
+  drag: (event: PointerEvent, kind: DragKind, id: string) => void
+  draggedCardId?: string
   toggle: (item: Item) => void
   remove: (item: Item) => void
   shelve: (item: Item, kind: ShelfView, date?: string | null) => void

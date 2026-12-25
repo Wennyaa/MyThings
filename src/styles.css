@@ -7,6 +7,7 @@
   --line: #e7ebf2;
   --canvas: #f6f8fc;
   --side: 226px;
+  --header-height: 44px;
   --pad: clamp(24px, 2.55vw, 44px);
   font:
     14px/1.5 -apple-system,
@@ -397,7 +398,7 @@ header,
   flex-shrink: 0;
 }
 header {
-  height: 65px;
+  height: var(--header-height);
   border-bottom: 1px solid var(--line);
   display: flex;
   gap: 17px;
@@ -968,7 +969,7 @@ h1 small {
 .grid-space.locked {
   opacity: 0.45;
 }
-.arranging .slot {
+.arranging .slot[data-slot] {
   outline: 1px dashed #c5cfe2;
 }
 .dragging {
@@ -1198,6 +1199,9 @@ dialog::backdrop,
 }
 body:has(dialog[open]) .content {
   overflow: hidden;
+}
+body:has(dialog[open][data-keep-gutter]) .content {
+  scrollbar-gutter: stable;
 }
 .dialog-body {
   padding: 23px 25px 25px;
@@ -1490,9 +1494,6 @@ dialog:has(.postpone) {
   .brand {
     height: 73px;
   }
-  header {
-    height: 59px;
-  }
   .task {
     min-height: 36px;
   }
@@ -1568,7 +1569,6 @@ dialog:has(.postpone) {
     margin-bottom: 14px;
   }
   header {
-    height: 53px;
     gap: 10px;
   }
   .card-head {

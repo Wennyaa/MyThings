@@ -274,6 +274,55 @@ export function spaceOf(data: Data, id: string): Space | undefined {
   return index.get(id)
 }
 
+// 同一空间比较为相等，稳定排序会保留各视图原有的相对顺序。未归类和收件箱排最后。
+export function compareSpaces(data: Data) {
+  const ranks = new Map(data.spaces?.map((space, index) => [space, index]))
+  function rank(id?: string) {
+    const space = id && spaceOf(data, id)
+    return space ? ranks.get(space)! : ranks.size
+  }
+  return (a?: string, b?: string) => rank(a) - rank(b)
+}
+
+// 只重排有卡片的位置，保留「全部」自己的空格和各空间内的相对卡序。
+export function boardSlots(data: Data): Data['board'] {
+  if (!data.spaces?.length) return [...data.board]
+  const cards = data.board.filter((id): id is string => id !== null).sort(compareSpaces(data))
+  let index = 0
+  return data.board.map((id) => (id === null ? null : cards[index++]))
+}
+
+// 同空间的卡片及其两侧的空格都能接收拖动，不能越过其他空间的卡片。
+export function cardDropRange(data: Data, slots: Data['board'], id: string) {
+  let start = 0
+  let end = Infinity
+  const compare = compareSpaces(data)
+  for (const [index, card] of slots.entries()) {
+    if (card === null) continue
+    const order = compare(card, id)
+    if (order < 0) start = index + 1
+    if (order > 0) {
+      end = index
+      break
+    }
+  }
+  return { start, end }
+}
+
+export function moveSpace(data: Data, id: string, targetId: string, position: 'before' | 'after'): Data {
+  if (!data.spaces || id === targetId) return data
+  const spaces = [...data.spaces]
+  const from = spaces.findIndex((space) => space.id === id)
+  if (from < 0) return data
+  const [moved] = spaces.splice(from, 1)
+  const target = spaces.findIndex((space) => space.id === targetId)
+  if (target < 0) return data
+  const to = position === 'before' ? target : target + 1
+  if (from === to) return data
+  spaces.splice(to, 0, moved)
+  return { ...data, spaces }
+}
+
 function layoutSpaces(data: Data, placements: Map<string, Space>): Data {
   if (!data.spaces?.length) return data
   const members = inheritSpaces(data, placements)
@@ -362,12 +411,24 @@ function removeCards(data: Data, ids: Set<string>): Data {
 export function moveCard(data: Data, id: string, slot: number, spaceId?: string): Data {
   const space = data.spaces?.find((s) => s.id === spaceId)
   if (spaceId !== undefined && !space) return data
-  const current = space?.board ?? data.board
+  const current = space?.board ?? boardSlots(data)
   const from = current.indexOf(id)
   if (from < 0 || slot === from || !Number.isSafeInteger(slot) || slot < 0) return data
   if (data.items.some((item) => item.shelf && (item.id === id || item.id === current[slot]))) return data
   if (slot - current.length > MAX_GRID_GAP) return data
-  const board = [...current]
+  if (!space && data.spaces?.length) {
+    const { start, end } = cardDropRange(data, current, id)
+    if (slot < start || slot >= end) return data
+    // 换位只改这两张卡的存储位置，其他空间原有的网格记录不受影响。
+    const target = current[slot]
+    if (target) {
+      const board = [...data.board]
+      board[data.board.indexOf(id)] = target
+      board[data.board.indexOf(target)] = id
+      return { ...data, board }
+    }
+  }
+  const board = space ? [...current] : current
   while (board.length < slot) board.push(null)
   board[from] = board[slot] ?? null
   board[slot] = id

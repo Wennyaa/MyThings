@@ -3,7 +3,7 @@ import { useApp } from './actions.ts'
 
 const appearances = [
   { id: 'christmas', name: '圣诞雪夜', colors: ['#164948', '#c03944', '#f1bc62'] },
-  { id: 'spongebob', name: '海绵宝宝 · 比奇堡', colors: ['#ffe444', '#1bcbf2', '#ff859c'] },
+  { id: 'spongebob', name: '海绵宝宝 · 比奇堡', colors: ['#ffe47e', '#b0e7f4', '#03669c'] },
   { id: 'classic', name: '经典蓝', colors: ['#416cf6', '#90b3ff', '#dbe5ff'] },
   { id: 'apricot', name: '杏色手帐', colors: ['#9e502f', '#edaa70', '#8b9e76'] },
   { id: 'dream-whale', name: '鲸落星河', colors: ['#182146', '#8da6ff', '#ffd28e'] },

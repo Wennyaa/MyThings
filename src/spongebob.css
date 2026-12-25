@@ -1,31 +1,30 @@
-/* 比奇堡的插图与漫画描边仅应用到这一套外观。 */
+/* 海底花纹淡出到卡片背后，让饱和的红色留给高优待办。 */
 :root[data-appearance='spongebob'] {
-  --ink: #102e48;
-  --yellow: #ffe444;
-  --coral: #ff8ba0;
+  --ink: #193b52;
+  --yellow: #ffe47e;
   --blue: #03669c;
   --scroll-accent: color-mix(in srgb, var(--blue) 50%, var(--ink));
-  --blue-bg: #dcf7ff;
+  --blue-bg: #e3f6fc;
   --text: var(--ink);
   --body: #223f53;
-  --soft: #59728a;
-  --line: #c3d9df;
-  --canvas: #b2f2f1;
+  --soft: #526c7d;
+  --line: #d3e5ec;
+  --canvas: #edf8fb;
   background:
-    url('/lagoon.svg') left 60px / 840px 472px repeat,
-    linear-gradient(165deg, #10b9f7, #36dbe9 35%, #80f1dc 76%, #c7f7cc);
+    linear-gradient(#c4eef8a6, var(--canvas) 360px),
+    url('/lagoon.svg') left 60px / 840px 472px repeat-x #b0e7f4;
   background-attachment: fixed;
 
   & aside {
-    border-right: 3px solid var(--ink);
-    background: var(--yellow) url('/sponge-spots.svg') top left / 100% auto;
+    background:
+      linear-gradient(#fff9e4e6, #fff9e4f5),
+      url('/sponge-spots.svg') top left / 100% auto #fff9e4;
   }
   & .brand button:first-child {
     color: var(--ink);
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -1px;
-    text-shadow: 1px 2px white;
   }
   & .brand img,
   & .loading img {
@@ -33,30 +32,26 @@
     width: 40px;
     height: 40px;
     margin-inline: -3px;
-    filter: drop-shadow(1px 2px white);
   }
   & :is(nav > button, .space-nav .first-space) {
-    background: #fffef2;
+    background: #ffffffbf;
     color: var(--ink);
-    border: 1.5px solid var(--ink);
+    border: 1px solid #ece4c5;
     border-radius: 9px;
-    font-weight: 650;
+    font-weight: 500;
   }
   & nav {
     gap: 7px;
   }
   & :is(nav .nav-number, .space-row .nav-number) {
-    color: #395268;
+    color: var(--soft);
   }
   & :is(nav > button.active, .side-topic.active, .space-row.active) {
-    background: var(--coral);
+    background: var(--yellow);
     color: var(--ink);
-    box-shadow:
-      inset 0 0 0 2px var(--ink),
-      2px 2px var(--ink);
-  }
-  & nav > button.active {
-    box-shadow: 2px 2px var(--ink);
+    border-color: #f2d372;
+    box-shadow: none;
+    font-weight: 650;
   }
   &
     :is(
@@ -69,7 +64,7 @@
     color: var(--ink);
   }
   & .side-browser {
-    border-block: 2px dashed #88692289;
+    border-color: #eae2c4;
     margin-block: 16px;
   }
   &
@@ -84,24 +79,18 @@
       .space-row,
       .add-item
     ) {
-    color: var(--ink);
-    font-weight: 600;
+    color: var(--body);
+    font-weight: 500;
   }
-  & aside :is(nav > button, .first-space, .side-topic, .space-row, .tools > button):hover {
-    background: #fffad2;
-  }
-  & .side-topic > button:first-child svg {
-    background: white;
-    box-shadow: 0 0 0 3px white;
-    border-radius: 3px;
+  & aside :is(nav > button, .first-space, .side-topic, .space-row, .tools > button):not(.active):hover {
+    background: #fff0b5;
   }
   & .account {
-    border-top: 2px dashed #88692289;
+    border-color: #eae2c4;
   }
   & .avatar {
-    background: var(--coral);
+    background: #ffedaa;
     color: var(--ink);
-    border: 2px solid;
   }
   /* 仅在导航下方有空位时展示小蜗，空间与主题列表优先。 */
   & .tools {
@@ -114,48 +103,33 @@
   & .tools > button {
     flex: none;
   }
-  & header {
-    background: #fffef6;
-    border-bottom: 2px solid var(--ink);
-    height: 58px;
-    color: var(--ink);
-  }
   & :is(.toggle-side, .find, .save-state, .capture) {
     color: #234760;
   }
   & :is(.find, .save-state, .capture):hover {
     color: var(--blue);
   }
-  & :is(.appearance-button, .btn:not(.danger)) {
-    background: white;
+  & .btn:not(.danger) {
     color: var(--ink);
-    border: 2px solid var(--ink);
-    box-shadow: 2px 3px var(--ink);
-    font-weight: 650;
-    border-radius: 11px;
+    border-color: #b9d8e2;
+    font-weight: 600;
+    border-radius: 10px;
   }
-  & :is(.appearance-button, .btn.selected) {
-    background: var(--coral);
+  & .btn.selected {
+    background: var(--blue-bg);
+    border-color: var(--blue);
   }
   & .btn.primary:not(.danger) {
     background: var(--yellow);
+    border-color: #eac75f;
   }
   & :is(.appearance-button, .btn:not(.danger)):not(:disabled):hover {
-    background: #b0f9de;
-    box-shadow: 1px 1px var(--ink);
+    background: #eefaff;
+    border-color: var(--blue);
   }
-  & :is(.popup, dialog) {
-    border: 2px solid var(--ink);
-    box-shadow: 4px 5px var(--ink);
-  }
-  & .appearance-option[aria-pressed='true'] {
-    border-color: var(--ink);
-    box-shadow:
-      0 0 0 1px var(--ink),
-      3px 4px var(--ink);
-  }
-  & .appearance-check {
-    background: var(--ink);
+  & .btn.primary:not(.danger, :disabled):hover {
+    background: #ffdb55;
+    border-color: #dcb740;
   }
   & .content:has(> .toolbar) {
     padding-top: 0;
@@ -166,18 +140,15 @@
     padding-top: 5px;
   }
   & .toolbar h1 {
-    font-weight: 850;
+    font-weight: 750;
     font-size: 29px;
     letter-spacing: -1px;
-    text-shadow: 1px 2px #eaffff;
   }
   & .toolbar h1 small,
   & .toolbar .space-heading .tiny {
-    background: #fffef6;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
+    background: #ffffffb3;
+    color: var(--blue);
     border-radius: 10px;
-    text-shadow: none;
     height: 26px;
     min-width: 26px;
   }
@@ -192,54 +163,64 @@
     container-type: inline-size;
     height: clamp(99px, 11.4vh, 130px);
     background: url('/spongebob.svg') center / contain no-repeat;
-    filter: drop-shadow(0 2px 0 #fff);
+    filter: saturate(0.85);
   }
   & .card-head {
-    background:
-      radial-gradient(#fff8 1px, transparent 1.3px) 0 0 / 9px 9px,
-      color-mix(in srgb, var(--theme) 21%, var(--pale));
-    border-bottom: 2px solid var(--ink);
+    background: color-mix(in srgb, var(--theme) 9%, white);
   }
-  & .card-title {
-    font-weight: 750;
+  & .card-head .cover {
+    opacity: 0.65;
   }
   & .progress-line {
-    color: var(--body);
-  }
-  & .progress {
-    height: 8px;
-    border: 1.5px solid var(--ink);
-    background: #fffef5;
+    color: var(--soft);
   }
   & .card-more {
-    background: #fffe;
-    border: 1.5px solid var(--ink);
+    background: #ffffffc9;
     color: var(--ink);
     border-radius: 50%;
   }
   & :is(.topic-card, .collection) {
-    border: 2px solid var(--ink);
-    border-radius: 17px;
-    box-shadow: 4px 5px var(--ink);
+    border-color: #c8e2eb;
+    box-shadow: 0 3px 9px #245c7810;
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #ffe0e3;
+    --priority-ink: #a11329;
+    --priority-border: #e1374d;
+    --soft: #405a6a;
+  }
+  & .task[data-highlight='0'] .task-title > span {
+    font-weight: 750;
+  }
+  & .task[data-highlight='0']:not([data-drop])::before {
+    box-shadow: inset 3px 0 var(--priority-border);
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #fff6e8;
+    --priority-ink: #99500e;
+    --priority-border: #efa960;
+  }
+  /* 窄卡片也要给常显的触屏拖动手柄留出位置，保持手柄的点击范围。 */
+  & .task[data-highlight]:not(.flat, [data-drop])::before {
+    left: calc(max(9px, var(--inset) - 7px) + var(--indent));
+  }
+  & .task .grab {
+    padding-right: 6px;
   }
   & .task .box {
     border-radius: 50%;
   }
   & .task:not([data-highlight], .checked) .box:not(:hover) {
-    border-color: #66839a;
+    border-color: #9cb3c2;
   }
   & .checked .box {
-    background: #277b88;
+    background: #8daab6;
   }
   & :is(.card-foot .add-item, .card-foot > .tiny) {
-    color: #255978;
-    font-weight: 600;
-  }
-  & .card-foot {
-    border-top: 1.5px dashed #a3c1c9;
+    color: #486d82;
   }
   & :is(.empty, .grid-space) {
-    border: 2px dashed #124b69;
+    border: 1px dashed #88b6c8;
     background: #ffffffad;
     color: var(--ink);
   }
@@ -256,10 +237,10 @@
     content: '';
     position: absolute;
     inset: auto 0 92px;
-    height: min(108px, 45cqh);
+    height: min(80px, 40cqh);
     background: url('/gary.svg') center / contain no-repeat;
     pointer-events: none;
-    filter: drop-shadow(2px 2px white);
+    opacity: 0.68;
   }
 }
 @container (min-width: 480px) {
@@ -270,7 +251,8 @@
     bottom: 3%;
     /* 给中间的主角预留完整轮廓，防止高而窄的窗口挤到挥手区域。 */
     width: min(21%, 50% - 178px);
-    height: 89%;
+    height: 75%;
+    opacity: 0.65;
     left: 0;
     background: url('/pineapple-house.svg') center bottom / contain no-repeat;
   }
@@ -278,7 +260,7 @@
     left: auto;
     right: 1%;
     top: 12%;
-    height: 62%;
+    height: 52%;
     width: min(17%, 50% - 178px);
     background-image: url('/jellyfish.svg');
   }
@@ -309,9 +291,6 @@
 }
 @media (max-width: 645px) {
   :root[data-appearance='spongebob'] {
-    & header {
-      height: 53px;
-    }
     & .toolbar .actions .btn {
       padding-inline: 8px;
     }

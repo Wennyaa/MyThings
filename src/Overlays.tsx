@@ -1,4 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react'
 import {
   ChevronRight,
   Sun,
@@ -29,6 +38,9 @@ import { type Menu, type Modal, useApp, pathName, isGroupedView, inGroup, titles
 import {
   addItem,
   assignSpace,
+  boardSlots,
+  cardDropRange,
+  compareSpaces,
   spaceOf,
   ancestors,
   normalChildren,
@@ -312,8 +324,17 @@ function Editor({ config }: { config: Extract<Modal, { kind: 'edit' }> }) {
         return
       }
       next = assignSpace(next, item.id, owner || null)
-      if (slot !== undefined && (!space || space.id === owner))
-        next = moveCard(next, item.id, slot, space?.id)
+      if (slot !== undefined && !space) {
+        // 先以新增前的网格定位空格，避免新卡参与排序后把后续空间挤出原位。
+        const board = boardSlots(data)
+        const { start, end } = cardDropRange(next, board, item.id)
+        if (board[slot] === null && slot >= start && slot < end) {
+          board[slot] = item.id
+          next = { ...next, board }
+        }
+      } else if (slot !== undefined && space?.id === owner) {
+        next = moveCard(next, item.id, slot, space.id)
+      }
     }
     if (visibleParent && visibleParent !== 'inbox') {
       next = updateItem(next, visibleParent, { folded: false })
@@ -428,6 +449,8 @@ function Finder() {
     const path = special ? pathName(data, t, byId) : ''
     return (t.name + ' ' + t.note + ' ' + path).toLowerCase().includes(match)
   })
+  const bySpace = compareSpaces(data)
+  results.sort((a, b) => bySpace(a.id, b.id))
   return (
     <>
       <input
@@ -496,15 +519,18 @@ function dialogTitle(config: Modal) {
   }
 }
 
-export function Dialog({ config }: { config: Modal }) {
+export function Dialog({ config, contentRef }: { config: Modal; contentRef: RefObject<HTMLElement | null> }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { data, change, go, modal } = useApp()
   useEffect(() => {
     const d = ref.current!
+    const content = contentRef.current
+    // 打开弹窗后背景滚动条会隐藏，提前判断它是否占用布局宽度。
+    d.toggleAttribute('data-keep-gutter', content !== null && content.offsetWidth > content.clientWidth)
     d.showModal()
     d.querySelector<HTMLElement>('input[type="search"],.title-field')?.focus()
     return () => d.close()
-  }, [config])
+  }, [config, contentRef])
   const title = dialogTitle(config)
   const expired =
     (config.kind === 'postpone' || config.kind === 'shelfDetail') && !data.items.includes(config.item)
@@ -582,7 +608,10 @@ export function Dialog({ config }: { config: Modal }) {
               空间归类
             </h3>
             <p>
-              从左侧「我的空间」新建空间并勾选已有主题。拖动顶层主题卡片到左侧空间，或选择卡片菜单中的「移动到空间」，整组子项会跟随移动。「全部」可以跨空间查看主题卡片。
+              在「我的空间」拖动空间名称调整顺序，触屏请拖左侧点阵。「全部」、搜索结果和其他跨空间视图跟随这个顺序，未归类排在最后。「今天」先列未完成项，再按空间和优先级排列。
+            </p>
+            <p>
+              从左侧「我的空间」新建空间并勾选已有主题。拖动顶层主题卡片到左侧空间，或选择卡片菜单中的「移动到空间」，整组子项会跟随移动。
             </p>
             <p>
               「全部」和各空间分别记住优先级和「隐藏已完成」。切回或刷新时自动恢复，清除筛选只影响当前看板。
@@ -591,7 +620,7 @@ export function Dialog({ config }: { config: Modal }) {
               <LayoutGrid />
               移动卡片
             </h3>
-            <p>按住彩色卡头，拖到其他卡片上互换位置，也可以放到空网格。通过「布局」调整列数或整理空位。</p>
+            <p>按住彩色卡头，在同一空间内换位或拖到高亮的空格。通过「布局」调整列数或整理空位。</p>
             <h3>
               <MoveRight />
               整理层级

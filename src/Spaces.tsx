@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Check, Ellipsis, FolderOpen, FolderPlus, Plus, Pencil, Trash2 } from 'lucide-react'
+import { Check, Ellipsis, FolderOpen, FolderPlus, GripVertical, Plus, Pencil, Trash2 } from 'lucide-react'
 import { type Modal, useApp } from './actions.ts'
 import { getIcon, palette } from './catalog.ts'
 import { ancestors, assignSpace, deleteSpace, saveSpace, spaceOf, type Item, type Space } from './model.ts'
@@ -17,8 +17,9 @@ export function SpaceIcon({ space, size = 17 }: { space: Space; size?: number })
 }
 
 export function SpaceNav() {
-  const { data, visibleCards, space, view, go, modal, popup } = useApp()
+  const { data, visibleCards, space, view, go, modal, popup, drag } = useApp()
   const spaces = data.spaces ?? []
+  const sortable = spaces.length > 1
   const create = () => modal({ kind: 'space' })
   return (
     <section className="space-nav" aria-label="我的空间">
@@ -45,8 +46,19 @@ export function SpaceNav() {
               aria-label={s.name}
               title={s.name}
               aria-current={current ? 'page' : undefined}
+              data-drag={sortable ? 'space' : undefined}
+              onPointerDown={(event) => {
+                // 触屏保留名称区域的纵向滚动，只用左侧手柄拖动。
+                if (event.pointerType === 'touch' && !(event.target as Element).closest('.space-grip')) return
+                if (sortable) drag(event, 'space', s.id)
+              }}
               onClick={() => go({ space: s.id })}
             >
+              {sortable && (
+                <span className="space-grip" title="拖动调整空间顺序">
+                  <GripVertical size={14} />
+                </span>
+              )}
               <SpaceIcon space={s} />
               <span>{s.name}</span>
             </button>

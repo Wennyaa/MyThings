@@ -38,10 +38,11 @@
   background: var(--blue-bg);
 }
 .space-row {
+  position: relative;
   display: flex;
   align-items: center;
   border-radius: 8px;
-  margin: 2px 0;
+  padding-block: 1px;
   color: #46526a;
 }
 .space-link {
@@ -52,6 +53,40 @@
   padding-left: 10px;
   gap: 10px;
   font-weight: 500;
+}
+.space-link[data-drag] {
+  padding-left: 0;
+  cursor: grab;
+}
+.space-link .space-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 0 0 18px;
+  margin-right: -9px;
+  color: var(--soft);
+  pointer-events: auto;
+  touch-action: none;
+}
+.space-link:hover .space-grip {
+  color: var(--blue);
+}
+.space-row[data-drop='before']::before,
+.space-row[data-drop='after']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--blue);
+  z-index: 1;
+}
+.space-row[data-drop='before']::before {
+  top: -1px;
+}
+.space-row[data-drop='after']::after {
+  bottom: -1px;
 }
 .space-link > span:last-child,
 .space-tag span,
@@ -199,6 +234,9 @@
   margin-left: 0;
 }
 @media (pointer: coarse) {
+  .space-link .space-grip {
+    flex-basis: 28px;
+  }
   .space-row .tiny svg {
     display: block;
   }

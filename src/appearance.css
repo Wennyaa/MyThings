@@ -209,15 +209,11 @@ dialog:has(.appearance-library) {
 [data-preview='spongebob'] {
   & .appearance-sample {
     background:
-      url('/lagoon.svg') center / 140% auto,
-      linear-gradient(#20c5f3, #7bf3df);
+      linear-gradient(#c4eef8a6, #edf8fb 72%),
+      url('/lagoon.svg') center / 140% auto #b0e7f4;
   }
   & .sample-banner {
     background: url('/spongebob.svg') center / auto 92% no-repeat;
-  }
-  & .sample-board i {
-    border: 1px solid #102e48;
-    box-shadow: 1px 2px #102e48;
   }
 }
 @media (max-width: 880px) {
