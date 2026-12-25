@@ -1,4 +1,4 @@
-/* 三张本地原画均为 1536 × 1024。坐标以原图像素表示，只在装饰层展示插画区域。 */
+/* 三张共用素材图均为 1536 × 1024。坐标以原图像素表示，只在装饰层展示插画区域。 */
 :is([data-appearance='dream-whale'], [data-preview='dream-whale']) {
   --art: url('/whale.png');
   --sky: #131c40;
@@ -72,8 +72,6 @@
 
 :root[data-appearance='dream-whale'] {
   --scene-overlap: 50px;
-  --horizon: 28%;
-  --fade: 67%;
   --sky-base: #101838;
   --rail-base: #131c3e;
   color-scheme: dark;
@@ -868,6 +866,32 @@
     }
     & .space-heading {
       max-width: 100%;
+    }
+  }
+}
+/* 鲸鱼横幅单独取景，卡片和侧栏仍使用原图。四边淡出，让星尘和湖面融入夜空。 */
+:root[data-appearance='dream-whale'] .season-scene,
+[data-preview='dream-whale'] .sample-banner {
+  background: url('/whale-banner.png') center 46% / 120% auto no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent, black 12% 88%, transparent),
+    linear-gradient(transparent, black 12% 82%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width: 1160px) {
+  :root[data-appearance='dream-whale'] .season-scene {
+    /* 横幅取中央约 42% 的高度，月牙避开右侧的撤销和保存状态。 */
+    --controls: 190px;
+    right: var(--controls);
+    width: auto;
+    max-width: calc(100% - var(--controls));
+    aspect-ratio: 5.55;
+    background-size: 100% auto;
+
+    /* 空间名称可能占满左半行，鲸鱼和星尘完整显示在标题上方。 */
+    &:has(+ .space-heading) {
+      --controls: 100px;
+      height: calc(var(--panorama) - var(--button-height) - var(--gap-below));
     }
   }
 }
