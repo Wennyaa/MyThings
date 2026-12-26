@@ -67,6 +67,7 @@ import './appearance.css'
 import './spongebob.css'
 import './dreams.css'
 import './dream-covers.css'
+import './dunhuang.css'
 import './night-overlays.css'
 
 const navIcons = {

@@ -1,0 +1,585 @@
+/* 主景单独使用 2172 × 724 的高清原画。分界在第 406 行，两边各让出像素避免缩小时串色。 */
+:is([data-appearance='dream-apsara'], [data-preview='dream-apsara']) {
+  --sky: #fbeacf;
+  --band: 404;
+  --origin: 0%;
+}
+:is([data-appearance='dream-deer'], [data-preview='dream-deer']) {
+  --sky: #0b2635;
+  --band: 315;
+  --origin: 100%;
+}
+:root:is([data-appearance='dream-apsara'], [data-appearance='dream-deer']) .season-scene,
+:is([data-preview='dream-apsara'], [data-preview='dream-deer']) .sample-banner {
+  background: url('/dunhuang-banners.png') center var(--origin) / auto calc(72400% / var(--band)) no-repeat;
+  aspect-ratio: 5.33;
+  mask-image:
+    linear-gradient(90deg, transparent, black 15% 85%, transparent),
+    linear-gradient(transparent, black 5% 85%, transparent);
+  mask-composite: intersect;
+}
+:is([data-preview='dream-apsara'], [data-preview='dream-deer']) .sample-banner {
+  aspect-ratio: 3.55;
+}
+[data-preview='dream-apsara'] .sample-board i {
+  --sample-color: #f0d4ad;
+  box-shadow: 0 0 0 1px #dab785;
+}
+[data-preview='dream-deer'] .sample-board i {
+  background:
+    linear-gradient(#255962 32%, transparent 32%),
+    linear-gradient(#dbc39c 0 0) 27% 49% / 62% 6% no-repeat,
+    linear-gradient(#95b4b4 0 0) 20% 67% / 45% 6% no-repeat,
+    linear-gradient(#95b4b4 0 0) 24% 85% / 56% 6% no-repeat #143745;
+  box-shadow: 0 0 0 1px #b4985e;
+}
+
+:root[data-appearance='dream-apsara'] {
+  --text: #3e322a;
+  --body: #574035;
+  --muted: #816047;
+  --heading: #45271c;
+  --line: #d8bd9399;
+  --paper: #fffaf0;
+  --canvas: #fbefd9;
+  --blue: #14665d;
+  --blue-bg: #e2ead8;
+  --tint-line: #78a697;
+  --hover: #f4e8ce;
+  --action: #ad3c25;
+  --action-hover: #922e1c;
+  --glow: #92511719;
+  --rail-base: #fcf0d8;
+  --rail: var(--grain), linear-gradient(167deg, #fcf0d8, #f9ebd1 74%, #f7e5cc);
+  --nav: #eddcbff0;
+  --active: linear-gradient(126deg, #206e63, #145a52);
+  --card: linear-gradient(123deg, #fffdf6, #fffbf2 82%, #fff7e9);
+  --card-edge: #d6ad77;
+  --head-line: #dec397;
+  --mist: #fff5e3ed;
+  --box-edge: #bc9d78;
+  --completed: #729188;
+  --done: #806d5d;
+  /* 刚好能展开侧栏的桌面窗口里，头饰让开搜索框右侧的快捷键。 */
+  --banner-offset: clamp(70px, 70cqw - 596px, 151px);
+  & main {
+    background: var(--grain), linear-gradient(#fbeacf, #fbf2e0 38%, #f9eedc 86%, #f9e8ce);
+  }
+  & .brand img {
+    filter: hue-rotate(140deg) saturate(0.78) brightness(0.9);
+  }
+  & :is(dialog, .popup) {
+    background: var(--paper);
+    border-color: var(--card-edge);
+  }
+  & :is(.field, .theme-picker, .backup-history) {
+    border-color: var(--line);
+  }
+  & .theme-picker {
+    background: var(--canvas);
+  }
+  & .field::placeholder {
+    color: var(--muted);
+  }
+  @media (min-width: 1160px) {
+    & .season-scene {
+      height: min(var(--panorama), 18cqw - 33px);
+    }
+  }
+  & :is(nav > button:not(.active), .side-topic) svg {
+    filter: saturate(0.8) brightness(0.76);
+  }
+  & .card-head,
+  & .style-option {
+    background: var(--grain), linear-gradient(110deg, #fff8e9, color-mix(in srgb, var(--theme) 6%, #fff3db));
+  }
+  & .progress {
+    background: color-mix(in srgb, var(--theme) 13%, #ede5d6);
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #fce2d5;
+    --priority-ink: #9e261a;
+    --priority-border: #d76b53;
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #fbeaca;
+    --priority-ink: #8a400d;
+    --priority-border: #de9042;
+  }
+  & .task .today-btn.lit {
+    color: #d46b04;
+  }
+  & aside::before {
+    --x: 1264;
+    --y: 71;
+    --w: 272;
+    --h: 219;
+    mix-blend-mode: multiply;
+    filter: brightness(1.07) saturate(0.82);
+    mask-image:
+      linear-gradient(transparent, black 25% 81%, transparent),
+      radial-gradient(ellipse 55% 39% at top left, transparent 72%, black);
+    mask-composite: intersect;
+  }
+  & main::before {
+    --x: 0;
+    --y: 186;
+    --w: 381;
+    --h: 104;
+    width: 30%;
+    mask-image: linear-gradient(transparent, black 35%), linear-gradient(90deg, black 78%, transparent);
+    mix-blend-mode: multiply;
+    filter: brightness(1.05);
+  }
+  & main::after {
+    --x: 0;
+    --y: 0;
+    --w: 249;
+    --h: 172;
+    width: 16%;
+    transform: rotate(180deg);
+    mix-blend-mode: multiply;
+    filter: brightness(1.08);
+    mask-image: linear-gradient(black 64%, transparent), linear-gradient(90deg, black 55%, transparent);
+  }
+}
+
+:root[data-appearance='dream-deer'] {
+  color-scheme: dark;
+  --text: #e5efe9;
+  --body: #dbe6de;
+  --muted: #a8c3c2;
+  --heading: #ffe3ae;
+  --line: #4c6a70;
+  --paper: #112e39;
+  --canvas: #081e2a;
+  --night-field: #0a222d;
+  --blue: #f4c77e;
+  --blue-bg: #244d52;
+  --tint-line: #c9a46b98;
+  --hover: #23505a;
+  --action: #14615d;
+  --action-hover: #1b756d;
+  --glow: #010c1960;
+  --rail-base: #0a2330;
+  --rail: var(--grain), linear-gradient(155deg, #071e29 5%, #0f3140 78%, #082432);
+  --nav: #194052;
+  --active: linear-gradient(128deg, #186869, #145254);
+  --card: linear-gradient(140deg, #103642, #102e3b 73%, #0e2b39);
+  --card-edge: #b4985ebe;
+  --head-line: #b59b62a1;
+  --mist: #0b2635ed;
+  --box-edge: #91aaa9;
+  --completed: #648d8b;
+  --done: #97b4b6;
+  --banner-offset: clamp(130px, 50cqw - 346px, 180px);
+  /* 鹿王的图幅略矮，最大显示高度为 157px，2 倍屏也不用放大原画。 */
+  & .season-scene {
+    border-block: max(var(--panorama) * 0.07, (var(--panorama) - 157px) / 2) solid transparent;
+    background-clip: padding-box;
+    mask-origin: padding-box;
+    mask-clip: padding-box;
+  }
+  & main {
+    background: var(--grain), radial-gradient(ellipse at center top, #153d4e, #0b2635 60%, #071b29);
+  }
+  & .brand img {
+    filter: hue-rotate(-64deg) saturate(0.63) brightness(1.15);
+  }
+  & .appearance-button {
+    background: #f2bb5517;
+  }
+  & .actions .btn.primary:not(.danger) {
+    background: linear-gradient(135deg, #ffe6aa, #e3ac60);
+    border-color: #ffe5a7;
+    color: #1b2a31;
+  }
+  & .actions .btn.primary:hover {
+    filter: brightness(1.08);
+  }
+  & .card-head {
+    background: var(--grain), linear-gradient(110deg, #133a48, #0b2e3b 76%, #1a4750);
+  }
+  & .card-head::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: -2;
+    pointer-events: none;
+    --x: 1092;
+    --y: 501;
+    --w: 444;
+    --h: 270;
+    height: 103%;
+    opacity: 0.42;
+    mask-image: linear-gradient(90deg, transparent, black 60%), linear-gradient(transparent, black 48%);
+    mask-composite: intersect;
+  }
+  & .progress {
+    background: #395e69;
+  }
+  & .task[data-highlight='0'] {
+    --priority-bg: #723b3b;
+    --priority-ink: #ffeae3;
+    --priority-border: #f99583;
+  }
+  & .task[data-highlight='1'] {
+    --priority-bg: #594333;
+    --priority-ink: #ffe9c2;
+    --priority-border: #f1b367;
+  }
+  & .task .subcount {
+    color: var(--body);
+    background: #ffffff21;
+  }
+  & .task .flag svg,
+  & .side-topic svg {
+    filter: saturate(0.97) brightness(1.35);
+  }
+  & .shelf-task .scheduled {
+    color: var(--blue);
+  }
+  & .card-note .complete-topic {
+    color: color-mix(in srgb, var(--theme) 42%, white);
+  }
+  & .space-tag:hover,
+  & .add-item:hover {
+    background: var(--hover);
+  }
+  & aside::before {
+    --x: 0;
+    --y: 487;
+    --w: 365;
+    --h: 288;
+    mask-image:
+      linear-gradient(transparent, black 28% 82%, transparent), linear-gradient(90deg, black 80%, transparent);
+    mask-composite: intersect;
+  }
+  & main::before {
+    --x: 0;
+    --y: 549;
+    --w: 432;
+    --h: 225;
+    width: 30%;
+    mask-image: linear-gradient(transparent 32%, black 82%), linear-gradient(90deg, black 73%, transparent);
+    opacity: 0.69;
+  }
+  & main::after {
+    --x: 980;
+    --y: 534;
+    --w: 556;
+    --h: 240;
+    width: 36%;
+    mask-image: linear-gradient(transparent 24%, black 80%), linear-gradient(90deg, transparent, black 33%);
+    opacity: 0.62;
+  }
+}
+
+:root:is([data-appearance='dream-apsara'], [data-appearance='dream-deer']) {
+  --grain: url('/paper-fibres.svg');
+  --art: url('/dunhuang-art.png');
+  --scene-overlap: var(--header-height);
+  & .brand {
+    height: 74px;
+  }
+  & .appearance-button {
+    box-shadow: inset 0 0 0 1px var(--tint-line);
+  }
+  & .space-nav .first-space:not(:hover) {
+    background: color-mix(in srgb, var(--paper) 64%, transparent);
+  }
+  & nav > button.active {
+    background: var(--active);
+    box-shadow: inset 0 0 0 1px var(--tint-line);
+  }
+  & nav > button.active,
+  & nav > button.active :is(svg, .nav-number) {
+    color: #fff1d3;
+  }
+  & aside::before {
+    bottom: clamp(156px, 20vh, 206px);
+  }
+  & aside:has(.space-row:nth-of-type(4))::before {
+    opacity: 0.18;
+  }
+  & main::before,
+  & main::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    mask-composite: intersect;
+  }
+  & main::after {
+    right: 0;
+  }
+  & main::before,
+  & .card-head::before {
+    background-image: var(--art);
+    background-repeat: no-repeat;
+    background-size: calc(153600% / var(--w)) calc(102400% / var(--h));
+    background-position: calc(100% * var(--x) / (1536 - var(--w))) calc(100% * var(--y) / (1024 - var(--h)));
+    aspect-ratio: var(--w) / var(--h);
+  }
+  & .toolbar h1,
+  & .card-title:not(.done) {
+    font-family: 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    color: var(--heading);
+    text-shadow: none;
+  }
+  & h1 small {
+    font-family: -apple-system, sans-serif;
+  }
+  & .actions .btn {
+    border-radius: 8px;
+  }
+  & .actions .btn:not(.primary, .selected) {
+    border-color: var(--card-edge);
+  }
+  & .topic-card {
+    border-radius: 13px;
+  }
+  & .card-head {
+    border-color: var(--head-line);
+  }
+  & .card-meta {
+    width: 55%;
+  }
+  & .card-title svg,
+  & .card-title:hover {
+    color: var(--ink);
+  }
+  & .progress {
+    height: 6px;
+  }
+  & .progress i {
+    background: var(--ink);
+  }
+  & .card-more {
+    color: var(--heading);
+    background: transparent;
+  }
+  & .card-more:hover {
+    background: var(--hover) !important;
+  }
+  & .drag-ghost {
+    background: var(--paper);
+  }
+  & :is([data-drop='grid'], [data-drop='into']) {
+    background: var(--blue-bg) !important;
+  }
+  & .task .box:not(:hover) {
+    background: transparent;
+    border-color: var(--box-edge);
+  }
+  & .task[data-highlight] .box:not(:hover) {
+    border-color: var(--priority-border);
+  }
+  & .task.checked .box {
+    background: var(--completed);
+    border-color: var(--completed);
+    color: white;
+    opacity: 1;
+  }
+  & .task:not(.checked, [data-highlight]) .task-title {
+    color: var(--text);
+  }
+  & .checked .task-title > span {
+    color: var(--done);
+    font-weight: 400;
+  }
+  & .task .tiny:not(.lit, .flag),
+  & .task .note,
+  &
+    :is(
+      .space-tag,
+      .card-note button:not(.complete-topic),
+      .card-title.done,
+      .no-tasks,
+      .shelf-card .card-meta small
+    ),
+  & :is(.crumbs, .crumbs span, .parent-path, .completed-row .done),
+  & :is(.shelf-task, .shelf-child) small {
+    color: var(--muted);
+  }
+  & .card-foot .add-item:not(:hover) {
+    color: var(--blue);
+  }
+  /* 桌面由顶栏和操作行共享主景，两端淡出，给搜索、撤销和操作按钮留白。 */
+  @media (min-width: 1160px) {
+    & .toolbar {
+      --panorama: clamp(148px, 11.7vw, 185px);
+      --gap-below: 28px;
+    }
+    & .season-scene {
+      right: var(--banner-offset);
+      width: auto;
+      max-width: calc(100% - var(--banner-offset));
+      mask-image:
+        linear-gradient(90deg, transparent 5%, black 21% 75%, transparent 94%),
+        linear-gradient(transparent, black 4% 85%, transparent),
+        radial-gradient(ellipse 28% 34% at left top, transparent 84%, black 115%),
+        radial-gradient(ellipse 25% 50% at right top, transparent 65%, black 103%),
+        radial-gradient(ellipse 23% 30% at left bottom, transparent 77%, black 127%);
+      mask-composite: intersect;
+    }
+    & .space-heading {
+      max-width: clamp(194px, 50cqw - 330px, 480px);
+    }
+  }
+  @media (min-width: 646px) {
+    /* 宽度不足时让长空间名省略，操作行和首排卡片保持原位。 */
+    & .toolbar:has(.space-heading) {
+      flex-wrap: nowrap;
+    }
+    & .space-heading {
+      gap: 6px;
+    }
+    & .space-heading .space-icon {
+      width: 28px;
+      height: 28px;
+    }
+    & .space-heading small {
+      min-width: 24px;
+    }
+  }
+  @media (max-width: 1159px) {
+    & .toolbar {
+      --panorama: min(18.75cqw, 110px);
+      margin-bottom: 12px;
+    }
+    & .season-scene {
+      top: var(--header-height);
+      width: min(100%, 586px);
+    }
+  }
+  @media (max-height: 880px) {
+    & aside::before,
+    & main::before,
+    & main::after {
+      opacity: 0.1;
+    }
+  }
+}
+
+/* 原画以图标定位。卡头、样式选择器、编辑预览使用同一份取景。 */
+:root[data-appearance='dream-apsara'] {
+  & :is(.card-head, .style-option) {
+    --ink: color-mix(in srgb, var(--theme) 58%, #68341e);
+  }
+  & .card-head [data-dream-cover] {
+    width: min(34%, 113px);
+    right: 11%;
+  }
+  & [data-dream-cover] {
+    --y: 292;
+    --w: 251;
+    --h: 191;
+    mix-blend-mode: multiply;
+    filter: brightness(1.075) contrast(1.13) saturate(0.88);
+    mask-image: radial-gradient(ellipse 64% 68%, black 62%, transparent 104%);
+    &[data-dream-cover='ship'] {
+      --x: 3;
+    }
+    &[data-dream-cover='rocket'] {
+      --x: 251;
+    }
+    &[data-dream-cover='plane'] {
+      --x: 505;
+    }
+    &[data-dream-cover='book'] {
+      --x: 772;
+    }
+    &[data-dream-cover='mountain'] {
+      --x: 1031;
+    }
+    &[data-dream-cover='bulb'] {
+      --x: 1285;
+    }
+  }
+  & [data-dream-icon] {
+    --x: 1112;
+    --y: 128;
+    --w: 200;
+    --h: 100;
+    mix-blend-mode: multiply;
+    filter: brightness(1.1);
+  }
+}
+:root[data-appearance='dream-deer'] {
+  & :is(.card-head, .style-option) {
+    --ink: color-mix(in srgb, var(--theme) 46%, #f9e8b6);
+  }
+  & .card-head [data-dream-cover] {
+    width: min(30%, 83px);
+    right: 14%;
+  }
+  & [data-dream-cover] {
+    --y: 779;
+    --w: 233;
+    --h: 233;
+    clip-path: circle(48%);
+    mask-image: none;
+    &[data-dream-cover='ship'] {
+      --x: 36;
+    }
+    &[data-dream-cover='rocket'] {
+      --x: 280;
+    }
+    &[data-dream-cover='plane'] {
+      --x: 522;
+    }
+    &[data-dream-cover='book'] {
+      --x: 770;
+    }
+    &[data-dream-cover='mountain'] {
+      --x: 1015;
+    }
+    &[data-dream-cover='bulb'] {
+      --x: 1264;
+    }
+  }
+  & [data-dream-icon] {
+    --x: 120;
+    --y: 507;
+    --w: 300;
+    --h: 150;
+  }
+}
+:root:is([data-appearance='dream-apsara'], [data-appearance='dream-deer']) {
+  & .card-head .cover[data-dream-cover] {
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+    max-height: 94%;
+  }
+  & .card-head [data-dream-icon] {
+    width: min(44%, 170px);
+  }
+  & .cover-ink {
+    color: var(--ink);
+  }
+  & .style-option .cover {
+    max-height: 94%;
+    mask-image: radial-gradient(ellipse 62% 68%, black 61%, transparent 104%);
+  }
+  & .style-option [data-dream-cover] {
+    width: auto;
+    height: 86%;
+    max-width: min(46%, 100% - 75px);
+    bottom: 7%;
+    right: 7%;
+  }
+  @media (max-width: 460px) {
+    & .style-option [data-dream-cover] {
+      height: 62%;
+      bottom: 23px;
+      right: 50%;
+      max-width: 95%;
+    }
+  }
+}

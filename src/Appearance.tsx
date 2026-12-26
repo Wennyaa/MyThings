@@ -9,6 +9,8 @@ const appearances = [
   { id: 'dream-whale', name: '鲸落星河', colors: ['#182146', '#8da6ff', '#ffd28e'] },
   { id: 'dream-rose', name: '玫瑰来信', colors: ['#a42d45', '#e7988b', '#ecce92'] },
   { id: 'dream-cloud', name: '云端列车', colors: ['#7651db', '#c3b7ff', '#ffb9ca'] },
+  { id: 'dream-apsara', name: '飞天散花', colors: ['#fbeacf', '#b53f28', '#19675d'] },
+  { id: 'dream-deer', name: '月下鹿王', colors: ['#0b2635', '#287875', '#f4c77e'] },
 ]
 const storageKey = 'mythings.appearance'
 
